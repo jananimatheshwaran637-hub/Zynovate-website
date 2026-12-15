@@ -1,0 +1,51 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    background: radial-gradient(circle at 15% 10%, rgba(0, 123, 255, 0.18), transparent 40%),
+                radial-gradient(circle at 85% 20%, rgba(34, 229, 91, 0.10), transparent 35%),
+                #020B2D;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+}
+
+.zyn-glass {
+  background: rgba(9, 28, 87, 0.58);
+  backdrop-filter: blur(16px);
+  border: 1px solid rgba(0, 212, 255, 0.18);
+}
+
+.zyn-gradient-text {
+  background: linear-gradient(95deg, #FFFFFF 0%, #00D4FF 55%, #22E55B 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.zyn-btn-primary {
+  background: linear-gradient(135deg, #0052D4 0%, #00B4FF 65%, #22E55B 130%);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.zyn-btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 30px rgba(0, 212, 255, 0.35);
+}
+
+.zyn-grid-bg {
+  background-image:
+    linear-gradient(rgba(0, 212, 255, 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 212, 255, 0.06) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+@keyframes floatSlow {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+}
+
+.animate-float {
+  animation: floatSlow 5s ease-in-out infinite;
+}
