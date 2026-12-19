@@ -50,7 +50,7 @@ export default function AdminLoginPage() {
               <input
                 required
                 type="email"
-                placeholder="admin@zynovate.in"
+                placeholder="Admin email address"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 className="w-full pl-10 pr-4 py-3 rounded-xl bg-zyn-navy/90 border border-zyn-cyan/30 text-sm text-white focus:outline-none focus:border-zyn-cyan"

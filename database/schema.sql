@@ -1,4 +1,10 @@
--- ZYNOVATE TECHNOLOGIES - Production SQL Schema (MySQL 8+)
+-- ZYNOVATE TECHNOLOGIES - SQL Schema (MySQL 8+)
+--
+-- Normally applied with `npm run db:init` (backend), which only ever runs the CREATE TABLE IF NOT EXISTS
+-- statements below against the database named by DB_NAME. It skips the CREATE DATABASE / USE lines, so
+-- on the production server (where zynovate_db already exists) no database is created or switched.
+-- Every statement is idempotent: no DROP, TRUNCATE, ALTER or DELETE. Safe to re-run; data is preserved.
+-- Do not pipe this file into mysql manually on a shared server unless zynovate_db is the intended target.
 CREATE DATABASE IF NOT EXISTS zynovate_db
   CHARACTER SET utf8mb4
   COLLATE utf8mb4_unicode_ci;

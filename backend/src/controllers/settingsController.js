@@ -15,7 +15,11 @@ exports.bulkUpdate = async (req, res, next) => {
     if (!updates || typeof updates !== 'object') {
       return res.status(400).json({ error: 'Invalid settings payload.' });
     }
-    for (const [key, value] of Object.entries(updates)) {
+    const entries = Object.entries(updates);
+    if (entries.some(([key]) => !/^[A-Za-z0-9_.-]{1,120}$/.test(key))) {
+      return res.status(400).json({ error: 'Invalid setting key.' });
+    }
+    for (const [key, value] of entries) {
       await pool.execute(
         `INSERT INTO website_settings (setting_key, setting_value)
          VALUES (?, ?)

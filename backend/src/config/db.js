@@ -1,23 +1,28 @@
-const path = require('path');
 const mysql = require('mysql2/promise');
-require('dotenv').config({ path: path.resolve(__dirname, '../../.env') });
+const { isProduction } = require('./env'); // also loads backend/.env
 
 // On Windows Node.js 18+, 'localhost' can resolve to IPv6 ::1 while MySQL listens on IPv4 127.0.0.1
 const rawHost = (process.env.DB_HOST || '127.0.0.1').trim();
 const dbHost = rawHost === 'localhost' ? '127.0.0.1' : rawHost;
 const dbName = (process.env.DB_NAME || 'zynovate_db').trim();
 
+// Small pool by default: the production server is a shared 1 GB host (MySQL max_connections is shared too).
+const connectionLimit = Math.max(1, Number(process.env.DB_CONNECTION_LIMIT || 5));
+
 const pool = mysql.createPool({
   host: dbHost,
   port: Number(process.env.DB_PORT || 3306),
-  user: process.env.DB_USER || 'root',
+  // Production env validation (config/env.js) rejects a missing/root user and empty password.
+  user: process.env.DB_USER || (isProduction() ? '' : 'root'),
   password: process.env.DB_PASSWORD || '',
   database: dbName,
   charset: 'utf8mb4',
   connectTimeout: 10000,
   waitForConnections: true,
-  connectionLimit: 10,
-  queueLimit: 0,
+  connectionLimit,
+  queueLimit: 100,
+  enableKeepAlive: true,
+  keepAliveInitialDelay: 10000,
   multipleStatements: false,
 });
 
@@ -32,6 +37,12 @@ async function testConnection() {
   }
 }
 
+/**
+ * Development/legacy safety net: creates the three enquiry/video tables if they are missing.
+ * Never alters or drops anything (CREATE TABLE IF NOT EXISTS only). Production schema is
+ * managed explicitly with `npm run db:init`, so server startup skips this in production
+ * unless DB_AUTO_CREATE_TABLES=true.
+ */
 async function ensureCoreTables() {
   await pool.execute(`
     CREATE TABLE IF NOT EXISTS service_enquiries (
@@ -102,4 +113,8 @@ async function ensureCoreTables() {
   `);
 }
 
-module.exports = { pool, testConnection, ensureCoreTables };
+async function closePool() {
+  await pool.end();
+}
+
+module.exports = { pool, testConnection, ensureCoreTables, closePool };

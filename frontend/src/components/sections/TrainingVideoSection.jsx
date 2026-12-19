@@ -3,6 +3,7 @@ import { motion } from 'framer-motion';
 import { Play, Sparkles, Film, Youtube, Instagram, Clock, Tv } from 'lucide-react';
 import { useSite } from '../../context/SiteContext';
 import { normalizeVideoItem } from '../../utils/videoUtils';
+import { safeHttpUrl } from '../../utils/siteUrl';
 
 export default function TrainingVideoSection() {
   const { settings, promotionalVideos = [] } = useSite();
@@ -55,11 +56,11 @@ export default function TrainingVideoSection() {
 
   const youtubeChannel =
     settings.social_youtube && settings.social_youtube !== 'https://youtube.com'
-      ? settings.social_youtube
+      ? safeHttpUrl(settings.social_youtube) || 'https://www.youtube.com/@zynovatetechnologies'
       : 'https://www.youtube.com/@zynovatetechnologies';
   const instagramUrl =
     settings.social_instagram && settings.social_instagram !== 'https://instagram.com'
-      ? settings.social_instagram
+      ? safeHttpUrl(settings.social_instagram) || 'https://www.instagram.com/zynovatetechnologies?hvrq=MnF4OGd3ZmdqdHg3'
       : 'https://www.instagram.com/zynovatetechnologies?hvrq=MnF4OGd3ZmdqdHg3';
 
   return (

@@ -1,3 +1,8 @@
+import { DEFAULT_SETTINGS } from '../config/siteConfig';
+import { websiteLabel } from './siteUrl';
+
+const SITE_LABEL = websiteLabel(DEFAULT_SETTINGS.website_url);
+
 export function normalizeIndianWhatsApp(rawNumber) {
   const digits = String(rawNumber || '9344603824').replace(/\D/g, '');
   if (digits.startsWith('91') && digits.length === 12) return digits;
@@ -25,7 +30,7 @@ export function buildServiceEnquiryMessage(form) {
     `Reference Website: ${form.reference_website || 'None'}`,
     `Preferred Contact Method: ${form.preferred_contact_method || 'WhatsApp'}`,
     '----------------------------------------',
-    'Sent via www.zynovate.in',
+    `Sent via ${SITE_LABEL}`,
   ].join('\n');
 }
 
@@ -44,6 +49,6 @@ export function buildCourseEnquiryMessage(form) {
     `Skill Level: ${form.skill_level}`,
     `Message: ${form.message || 'None'}`,
     '----------------------------------------',
-    'Sent via www.zynovate.in',
+    `Sent via ${SITE_LABEL}`,
   ].join('\n');
 }

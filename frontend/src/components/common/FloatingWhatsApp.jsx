@@ -2,12 +2,13 @@ import React from 'react';
 import { MessageCircle } from 'lucide-react';
 import { useSite } from '../../context/SiteContext';
 import { buildWhatsAppUrl } from '../../utils/whatsapp';
+import { websiteLabel } from '../../utils/siteUrl';
 
 export default function FloatingWhatsApp() {
   const { settings } = useSite();
   const waHref = buildWhatsAppUrl(
     settings.whatsapp_number || settings.primary_phone || '9344603824',
-    'Hello Zynovate Technologies! I visited www.zynovate.in and would like to know more about your courses and web development services.'
+    `Hello Zynovate Technologies! I visited ${websiteLabel(settings.website_url)} and would like to know more about your courses and web development services.`
   );
 
   return (

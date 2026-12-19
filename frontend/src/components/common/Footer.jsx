@@ -1,25 +1,30 @@
 import React from 'react';
 import { Phone, Globe, Mail, Instagram, Linkedin, Youtube } from 'lucide-react';
 import { useSite } from '../../context/SiteContext';
+import { resolveContactEmail, safeHttpUrl, websiteHref, websiteLabel } from '../../utils/siteUrl';
 
 const DEFAULT_INSTAGRAM = 'https://www.instagram.com/zynovatetechnologies?hvrq=MnF4OGd3ZmdqdHg3';
 const DEFAULT_YOUTUBE = 'https://www.youtube.com/@zynovatetechnologies';
-const DEFAULT_EMAIL = 'zynovatetechnologys@gmail.com';
 
 export default function Footer() {
   const { settings } = useSite();
   const year = new Date().getFullYear();
 
-  const email =
-    settings.email && settings.email !== 'contact@zynovate.in' ? settings.email : DEFAULT_EMAIL;
+  const email = resolveContactEmail(settings);
+  const siteHref = websiteHref(settings.website_url);
+  const siteLabel = websiteLabel(settings.website_url);
   const instagramUrl =
     settings.social_instagram && settings.social_instagram !== 'https://instagram.com'
-      ? settings.social_instagram
+      ? safeHttpUrl(settings.social_instagram) || DEFAULT_INSTAGRAM
       : DEFAULT_INSTAGRAM;
   const youtubeUrl =
     settings.social_youtube && settings.social_youtube !== 'https://youtube.com'
-      ? settings.social_youtube
+      ? safeHttpUrl(settings.social_youtube) || DEFAULT_YOUTUBE
       : DEFAULT_YOUTUBE;
+  const linkedinUrl =
+    settings.social_linkedin && settings.social_linkedin !== 'https://linkedin.com'
+      ? safeHttpUrl(settings.social_linkedin)
+      : '';
 
   return (
     <footer className="bg-[#01071F] border-t border-zyn-cyan/15 pt-16 pb-8">
@@ -65,7 +70,7 @@ export default function Footer() {
               </li>
               <li className="flex items-center gap-2.5">
                 <Globe className="w-4 h-4 text-zyn-green shrink-0" />
-                <a href="https://www.zynovate.in" target="_blank" rel="noopener noreferrer" className="hover:text-zyn-cyan">{settings.website_url || 'www.zynovate.in'}</a>
+                <a href={siteHref} target="_blank" rel="noopener noreferrer" className="hover:text-zyn-cyan">{siteLabel}</a>
               </li>
             </ul>
           </div>
@@ -101,9 +106,9 @@ export default function Footer() {
               >
                 <Mail className="w-5 h-5" />
               </a>
-              {settings.social_linkedin && settings.social_linkedin !== 'https://linkedin.com' && (
+              {linkedinUrl && (
                 <a
-                  href={settings.social_linkedin}
+                  href={linkedinUrl}
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="LinkedIn"
@@ -122,7 +127,7 @@ export default function Footer() {
 
         <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-400">
           <p>© {year} {settings.company_name || 'ZYNOVATE TECHNOLOGIES'}. All rights reserved.</p>
-          <p>Learn • Build • Deploy | {settings.website_url || 'www.zynovate.in'}</p>
+          <p>Learn • Build • Deploy | {siteLabel}</p>
         </div>
       </div>
     </footer>

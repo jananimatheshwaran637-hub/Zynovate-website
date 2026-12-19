@@ -1,4 +1,11 @@
 const http = require('http');
+const { isProduction } = require('../config/env'); // loads backend/.env
+
+// This script INSERTS fake enquiries into whatever database the API is connected to.
+if (isProduction() && process.env.ALLOW_TEST_FORMS_IN_PRODUCTION !== 'true') {
+  console.error('Refusing to run: test:api writes test enquiries into the database. Do not run it against production.');
+  process.exit(1);
+}
 
 const PORT = Number(process.env.PORT || 5000);
 
@@ -7,7 +14,7 @@ function request(method, path, body = null) {
     const data = body ? JSON.stringify(body) : null;
     const req = http.request(
       {
-        hostname: '127.0.0.1',
+        hostname: process.env.HOST && process.env.HOST !== '0.0.0.0' ? process.env.HOST : '127.0.0.1',
         port: PORT,
         path,
         method,

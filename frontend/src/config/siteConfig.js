@@ -9,7 +9,7 @@ export const DEFAULT_SETTINGS = {
   "tagline": "Learn • Build • Deploy",
   "vision_motto": "Your Vision, Our Development.",
   "growth_motto": "Your Growth, Our Technology.",
-  "website_url": "www.zynovate.in",
+  "website_url": "https://zynovatetechnologies.com",
   "primary_phone": "9344603824",
   "secondary_phone": "9360742844",
   "whatsapp_number": "9344603824",

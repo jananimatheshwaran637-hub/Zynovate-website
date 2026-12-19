@@ -3,12 +3,14 @@ import { motion } from 'framer-motion';
 import { Phone, Mail, Globe, GraduationCap, Briefcase, ArrowRight, MessageCircle } from 'lucide-react';
 import { useSite } from '../../context/SiteContext';
 import { buildWhatsAppUrl } from '../../utils/whatsapp';
+import { resolveContactEmail, websiteHref, websiteLabel } from '../../utils/siteUrl';
 
 export default function ContactSection({
   onOpenCourseEnquiry,
   onOpenServiceEnquiry,
 }) {
   const { settings } = useSite();
+  const email = resolveContactEmail(settings);
   const waHref = buildWhatsAppUrl(
     settings.whatsapp_number || settings.primary_phone || '9344603824',
     'Hello Zynovate Technologies! I would like to connect with your team.'
@@ -42,12 +44,12 @@ export default function ContactSection({
               <Phone className="w-4 h-4 text-zyn-cyan" /> +91 {settings.secondary_phone || '9360742844'}
             </a>
             <span className="text-slate-600">|</span>
-            <a href={`mailto:${settings.email || 'zynovatetechnologys@gmail.com'}`} className="inline-flex items-center gap-1.5 hover:text-zyn-cyan">
-              <Mail className="w-4 h-4 text-zyn-cyan" /> {settings.email || 'zynovatetechnologys@gmail.com'}
+            <a href={`mailto:${email}`} className="inline-flex items-center gap-1.5 hover:text-zyn-cyan">
+              <Mail className="w-4 h-4 text-zyn-cyan" /> {email}
             </a>
             <span className="text-slate-600">|</span>
-            <a href="https://www.zynovate.in" target="_blank" rel="noreferrer" className="inline-flex items-center gap-1.5 hover:text-zyn-green">
-              <Globe className="w-4 h-4 text-zyn-green" /> {settings.website_url || 'www.zynovate.in'}
+            <a href={websiteHref(settings.website_url)} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1.5 hover:text-zyn-green">
+              <Globe className="w-4 h-4 text-zyn-green" /> {websiteLabel(settings.website_url)}
             </a>
           </div>
         </motion.div>

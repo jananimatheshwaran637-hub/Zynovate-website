@@ -1,6 +1,31 @@
+# dependencies & build output
 node_modules/
-.env
-.env.local
-.env.production
 dist/
 build/
+
+# environment files and secrets — never commit real values (only *.env.example is tracked)
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.crt
+*.p12
+*.pfx
+id_rsa*
+id_ed25519*
+
+# runtime data: files uploaded through the admin panel live on the server, not in git
+backend/uploads/images/*
+backend/uploads/videos/*
+!backend/uploads/images/.gitkeep
+!backend/uploads/videos/.gitkeep
+
+# logs, PM2 and OS/editor noise
+*.log
+npm-debug.log*
+.pm2/
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

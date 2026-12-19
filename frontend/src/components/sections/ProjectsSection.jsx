@@ -3,6 +3,7 @@ import { motion } from 'framer-motion';
 import { ExternalLink, Trophy, Layers } from 'lucide-react';
 import { useSite } from '../../context/SiteContext';
 import { resolveAssetUrl } from '../../services/api';
+import { safeHttpUrl } from '../../utils/siteUrl';
 
 export default function ProjectsSection() {
   const { projects, settings } = useSite();
@@ -80,10 +81,10 @@ export default function ProjectsSection() {
                 </div>
               </div>
 
-              {project.live_demo_url && (
+              {safeHttpUrl(project.live_demo_url) && (
                 <div className="px-6 pb-6">
                   <a
-                    href={project.live_demo_url}
+                    href={safeHttpUrl(project.live_demo_url)}
                     target="_blank"
                     rel="noreferrer"
                     className="inline-flex items-center gap-2 text-sm font-semibold text-zyn-cyan hover:text-zyn-green transition"

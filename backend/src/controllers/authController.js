@@ -2,16 +2,20 @@ const bcrypt = require('bcryptjs');
 const jwt = require('jsonwebtoken');
 const { pool } = require('../config/db');
 
+// Compared against when the e-mail is unknown so response time does not reveal which accounts exist.
+const DUMMY_HASH = bcrypt.hashSync('zynovate-timing-equaliser', 12);
+
 exports.login = async (req, res, next) => {
   try {
     const { email, password } = req.body;
-    if (!email || !password) {
+    if (!email || !password || typeof email !== 'string' || typeof password !== 'string') {
       return res.status(400).json({ error: 'Email and password are required.' });
     }
 
     const [rows] = await pool.execute('SELECT * FROM admin_users WHERE email = ? LIMIT 1', [email.trim().toLowerCase()]);
     const admin = rows[0];
     if (!admin) {
+      await bcrypt.compare(password, DUMMY_HASH);
       return res.status(401).json({ error: 'Invalid credentials.' });
     }
 
@@ -25,7 +29,7 @@ exports.login = async (req, res, next) => {
     const token = jwt.sign(
       { id: admin.id, email: admin.email, name: admin.name, role: admin.role },
       process.env.JWT_SECRET,
-      { expiresIn: process.env.JWT_EXPIRES_IN || '12h' }
+      { algorithm: 'HS256', expiresIn: process.env.JWT_EXPIRES_IN || '12h' }
     );
 
     return res.json({
@@ -53,8 +57,11 @@ exports.me = async (req, res, next) => {
 exports.changePassword = async (req, res, next) => {
   try {
     const { currentPassword, newPassword } = req.body;
-    if (!currentPassword || !newPassword || newPassword.length < 8) {
-      return res.status(400).json({ error: 'New password must be at least 8 characters.' });
+    if (
+      typeof currentPassword !== 'string' || typeof newPassword !== 'string' ||
+      !currentPassword || newPassword.length < 8 || newPassword.length > 72
+    ) {
+      return res.status(400).json({ error: 'New password must be between 8 and 72 characters.' });
     }
 
     const [rows] = await pool.execute('SELECT * FROM admin_users WHERE id = ?', [req.admin.id]);

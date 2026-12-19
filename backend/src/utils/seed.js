@@ -1,6 +1,19 @@
-const path = require('path');
-require('dotenv').config({ path: path.resolve(__dirname, '../../.env') });
+/**
+ * Database seed — SAFE TO RE-RUN (idempotent, additive only).
+ *
+ *  - Never drops, truncates, deletes or overwrites existing rows.
+ *  - Courses, services, achievements and settings are inserted only when their unique key
+ *    (slug / metric_key / setting_key) is missing, so content edited in the admin panel
+ *    survives every re-run. (Consequence: a seeded item deleted in the admin panel is
+ *    re-created on the next seed run.)
+ *  - Sample projects are seeded only into an EMPTY projects table.
+ *  - The first admin is created only when admin_users is empty, from ADMIN_* variables.
+ *    There is no default password: the seed aborts if ADMIN_PASSWORD is missing/weak.
+ *    An existing admin is never modified.
+ *  - Touches only the database named by DB_NAME.
+ */
 const bcrypt = require('bcryptjs');
+const { collectServerProblems, validateAdminSeedEnv } = require('../config/env'); // also loads backend/.env
 const { pool } = require('../config/db');
 
 const COURSES = [
@@ -1252,7 +1265,7 @@ const SETTINGS = {
   "tagline": "Learn • Build • Deploy",
   "vision_motto": "Your Vision, Our Development.",
   "growth_motto": "Your Growth, Our Technology.",
-  "website_url": "www.zynovate.in",
+  "website_url": "https://zynovatetechnologies.com",
   "primary_phone": "9344603824",
   "secondary_phone": "9360742844",
   "whatsapp_number": "9344603824",
@@ -1270,73 +1283,165 @@ const SETTINGS = {
   "social_youtube": "https://www.youtube.com/@zynovatetechnologies"
 };
 
-async function seed() {
-  console.log('[SEED] Starting Zynovate Technologies database seed...');
-  const adminEmail = process.env.ADMIN_EMAIL || 'admin@zynovate.in';
-  const adminPassword = process.env.ADMIN_PASSWORD || 'ChangeMe@Zynovate2026!';
-  const adminName = process.env.ADMIN_NAME || 'Zynovate Admin';
-  const passwordHash = await bcrypt.hash(adminPassword, 12);
+// Website URL values written by earlier versions of this seed. If the database still holds exactly
+// one of these (i.e. nobody customised it) it is migrated to the new production domain.
+const LEGACY_WEBSITE_URLS = [
+  'www.zynovate.in', 'zynovate.in',
+  'http://www.zynovate.in', 'https://www.zynovate.in',
+  'http://zynovate.in', 'https://zynovate.in',
+];
+// Default password shipped by earlier versions of this seed — detected only to warn.
+const LEGACY_DEFAULT_ADMIN_PASSWORD = 'ChangeMe@Zynovate2026!';
 
-  await pool.execute(
-    `INSERT INTO admin_users (name, email, password_hash, role) VALUES (?, ?, ?, 'super_admin')
-     ON DUPLICATE KEY UPDATE name = VALUES(name)`,
-    [adminName, adminEmail, passwordHash]
-  );
+// Seeded content that makes business claims. Not changed here — listed so the owner verifies it.
+const VERIFY_BEFORE_PUBLISHING = [
+  'Project "Enterprise Business & Booking Web Platform" — shown with a project value of INR 50,000+ (sample/generic description, no live URL or image).',
+  'Projects "E-Commerce Storefront & Order Dashboard" and "Business Analytics & KPI Reporting Suite" — generic samples, no client, live URL or image.',
+  'Achievement "Project Delivery Value" (INR 50,000+) and setting "project_highlight_banner" ("Successfully Delivered a Project Worth INR 50,000+").',
+  'Achievements "Career-Focused Tracks 8+" and "Web & Software Services 18+" — confirm they match what is actually offered.',
+  'Course durations/fees are "Configurable - Contact" placeholders; confirm syllabus, tools and career-outcome wording for every course.',
+  'Contact details (two phone numbers, e-mail address) and Instagram/YouTube links — confirm they are correct and monitored; "social_linkedin" is a placeholder.',
+  'Frontend text "Proven commercial web development delivery (INR 50,000+ project)" (About section) mirrors the same project-value claim.',
+];
 
-  for (let i = 0; i < ACHIEVEMENTS.length; i++) {
-    const a = ACHIEVEMENTS[i];
-    await pool.execute(
-      `INSERT INTO achievements (metric_key, label, numeric_value, prefix, suffix, description, icon_key, is_primary, display_order)
-       VALUES (?, ?, ?, ?, ?, ?, ?, 1, ?) ON DUPLICATE KEY UPDATE label = VALUES(label)`,
-      [a.metric_key, a.label, a.numeric_value, a.prefix || '', a.suffix || '', a.description || '', a.icon_key || 'award', i + 1]
-    );
-  }
-
-  for (let i = 0; i < COURSES.length; i++) {
-    const c = COURSES[i];
-    await pool.execute(
-      `INSERT INTO courses (title, slug, category, icon_key, short_description, duration, fees, learning_mode, level, syllabus_json, technologies_json, projects_json, skills_json, career_opportunities_json, outcomes_json, display_order)
-       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
-       ON DUPLICATE KEY UPDATE title = VALUES(title), syllabus_json = VALUES(syllabus_json), technologies_json = VALUES(technologies_json)`,
-      [c.title, c.slug, c.category, c.icon_key, c.short_description, c.duration, c.fees, c.learning_mode, c.level,
-       JSON.stringify(c.syllabus), JSON.stringify(c.technologies), JSON.stringify(c.projects), JSON.stringify(c.skills),
-       JSON.stringify(c.career_opportunities), JSON.stringify(c.outcomes), i + 1]
-    );
-  }
-
-  for (let i = 0; i < SERVICES.length; i++) {
-    const s = SERVICES[i];
-    await pool.execute(
-      `INSERT INTO services (title, slug, category, icon_key, overview, description, features_json, benefits_json, technologies_json, process_json, deliverables_json, display_order)
-       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
-       ON DUPLICATE KEY UPDATE title = VALUES(title), description = VALUES(description), features_json = VALUES(features_json)`,
-      [s.title, s.slug, s.category, s.icon_key, s.overview, s.description, JSON.stringify(s.features), JSON.stringify(s.benefits),
-       JSON.stringify(s.technologies), JSON.stringify(s.process), JSON.stringify(s.deliverables), i + 1]
-    );
-  }
-
-  const [existingProjects] = await pool.execute('SELECT COUNT(*) AS cnt FROM projects');
-  if (existingProjects[0].cnt === 0) {
-    for (let i = 0; i < PROJECTS.length; i++) {
-      const p = PROJECTS[i];
-      await pool.execute(
-        `INSERT INTO projects (title, description, technologies_json, category, live_demo_url, project_value_inr, status, is_highlighted, display_order)
-         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`,
-        [p.title, p.description, JSON.stringify(p.technologies), p.category, p.live_demo_url || null, p.project_value_inr || 0, p.status || 'Completed', i === 0 ? 1 : 0, i + 1]
-      );
-    }
-  }
-
-  for (const [key, value] of Object.entries(SETTINGS)) {
-    await pool.execute(
-      `INSERT INTO website_settings (setting_key, setting_value, category) VALUES (?, ?, 'general')
-       ON DUPLICATE KEY UPDATE setting_value = VALUES(setting_value)`,
-      [key, String(value)]
-    );
-  }
-
-  console.log('[SEED] Completed successfully! Seeded 8 courses, 18 services, projects, achievements, and settings.');
-  process.exit(0);
+async function insertIfMissing(conn, table, keyColumn, keyValue, insertSql, params) {
+  const [rows] = await conn.execute(`SELECT 1 FROM \`${table}\` WHERE \`${keyColumn}\` = ? LIMIT 1`, [keyValue]);
+  if (rows.length) return false;
+  await conn.execute(insertSql, params);
+  return true;
 }
 
-seed().catch((err) => { console.error('[SEED ERROR]', err); process.exit(1); });
+async function seedAdmin() {
+  const [[{ total }]] = await pool.query('SELECT COUNT(*) AS total FROM admin_users');
+
+  if (total > 0) {
+    console.log(`[SEED] admin_users already has ${total} account(s) — leaving admin accounts untouched.`);
+    const [admins] = await pool.query('SELECT email, password_hash FROM admin_users LIMIT 20');
+    for (const admin of admins) {
+      if (await bcrypt.compare(LEGACY_DEFAULT_ADMIN_PASSWORD, admin.password_hash)) {
+        console.warn(`[SEED] SECURITY WARNING: admin "${admin.email}" still uses the old default password. Change it immediately (see DEPLOYMENT.md, "Changing an admin password").`);
+      }
+    }
+    return false;
+  }
+
+  const { errors, admin } = validateAdminSeedEnv();
+  if (errors.length) {
+    throw new Error(`Cannot create the first admin account:\n  - ${errors.join('\n  - ')}`);
+  }
+  const passwordHash = await bcrypt.hash(admin.password, 12);
+  await pool.execute(
+    "INSERT INTO admin_users (name, email, password_hash, role) VALUES (?, ?, ?, 'super_admin')",
+    [admin.name, admin.email, passwordHash]
+  );
+  console.log(`[SEED] Created first super_admin account for ${admin.email}. Remove ADMIN_PASSWORD from backend/.env now.`);
+  return true;
+}
+
+async function seedContent() {
+  const counts = { inserted: 0, skipped: 0 };
+  const track = (inserted) => { counts[inserted ? 'inserted' : 'skipped'] += 1; };
+
+  const conn = await pool.getConnection();
+  try {
+    await conn.beginTransaction();
+
+    for (let i = 0; i < ACHIEVEMENTS.length; i++) {
+      const a = ACHIEVEMENTS[i];
+      track(await insertIfMissing(
+        conn, 'achievements', 'metric_key', a.metric_key,
+        `INSERT INTO achievements (metric_key, label, numeric_value, prefix, suffix, description, icon_key, is_primary, display_order)
+         VALUES (?, ?, ?, ?, ?, ?, ?, 1, ?)`,
+        [a.metric_key, a.label, a.numeric_value, a.prefix || '', a.suffix || '', a.description || '', a.icon_key || 'award', i + 1]
+      ));
+    }
+
+    for (let i = 0; i < COURSES.length; i++) {
+      const c = COURSES[i];
+      track(await insertIfMissing(
+        conn, 'courses', 'slug', c.slug,
+        `INSERT INTO courses (title, slug, category, icon_key, short_description, duration, fees, learning_mode, level, syllabus_json, technologies_json, projects_json, skills_json, career_opportunities_json, outcomes_json, display_order)
+         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+        [c.title, c.slug, c.category, c.icon_key, c.short_description, c.duration, c.fees, c.learning_mode, c.level,
+         JSON.stringify(c.syllabus), JSON.stringify(c.technologies), JSON.stringify(c.projects), JSON.stringify(c.skills),
+         JSON.stringify(c.career_opportunities), JSON.stringify(c.outcomes), i + 1]
+      ));
+    }
+
+    for (let i = 0; i < SERVICES.length; i++) {
+      const s = SERVICES[i];
+      track(await insertIfMissing(
+        conn, 'services', 'slug', s.slug,
+        `INSERT INTO services (title, slug, category, icon_key, overview, description, features_json, benefits_json, technologies_json, process_json, deliverables_json, display_order)
+         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+        [s.title, s.slug, s.category, s.icon_key, s.overview, s.description, JSON.stringify(s.features), JSON.stringify(s.benefits),
+         JSON.stringify(s.technologies), JSON.stringify(s.process), JSON.stringify(s.deliverables), i + 1]
+      ));
+    }
+
+    const [[{ cnt }]] = await conn.query('SELECT COUNT(*) AS cnt FROM projects');
+    if (cnt === 0) {
+      for (let i = 0; i < PROJECTS.length; i++) {
+        const p = PROJECTS[i];
+        await conn.execute(
+          `INSERT INTO projects (title, description, technologies_json, category, live_demo_url, project_value_inr, status, is_highlighted, display_order)
+           VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+          [p.title, p.description, JSON.stringify(p.technologies), p.category, p.live_demo_url || null, p.project_value_inr || 0, p.status || 'Completed', i === 0 ? 1 : 0, i + 1]
+        );
+        track(true);
+      }
+    } else {
+      console.log(`[SEED] projects already has ${cnt} row(s) — sample projects not added.`);
+    }
+
+    for (const [key, value] of Object.entries(SETTINGS)) {
+      track(await insertIfMissing(
+        conn, 'website_settings', 'setting_key', key,
+        "INSERT INTO website_settings (setting_key, setting_value, category) VALUES (?, ?, 'general')",
+        [key, String(value)]
+      ));
+    }
+
+    // One targeted migration: replace the old default domain, but never a customised value.
+    const [migrated] = await conn.execute(
+      `UPDATE website_settings SET setting_value = ?
+       WHERE setting_key = 'website_url' AND setting_value IN (${LEGACY_WEBSITE_URLS.map(() => '?').join(',')})`,
+      [SETTINGS.website_url, ...LEGACY_WEBSITE_URLS]
+    );
+    if (migrated.affectedRows) {
+      console.log(`[SEED] Migrated website_url from the old default domain to ${SETTINGS.website_url}.`);
+    }
+
+    await conn.commit();
+  } catch (err) {
+    await conn.rollback();
+    throw err;
+  } finally {
+    conn.release();
+  }
+  return counts;
+}
+
+async function seed() {
+  console.log('[SEED] Starting Zynovate Technologies database seed (additive, idempotent)...');
+
+  const { errors } = collectServerProblems();
+  if (errors.length) throw new Error(`Invalid environment:\n  - ${errors.join('\n  - ')}`);
+
+  await seedAdmin(); // fails first (before any content is written) when the admin env is unusable
+  const counts = await seedContent();
+
+  console.log(`[SEED] Content: ${counts.inserted} row(s) inserted, ${counts.skipped} already present (left unchanged).`);
+  console.log('\n[SEED] REVIEW BEFORE PUBLISHING — seeded content that makes business claims:');
+  for (const item of VERIFY_BEFORE_PUBLISHING) console.log(`  - ${item}`);
+  console.log('\n[SEED] Completed successfully.');
+}
+
+seed()
+  .then(() => pool.end())
+  .then(() => process.exit(0))
+  .catch(async (err) => {
+    console.error('[SEED ERROR]', err.code || '', err.message);
+    try { await pool.end(); } catch { /* ignore */ }
+    process.exit(1);
+  });
