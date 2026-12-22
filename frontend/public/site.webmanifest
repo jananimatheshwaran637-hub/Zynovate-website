@@ -1,0 +1,15 @@
+{
+  "name": "Zynovate Technologies",
+  "short_name": "Zynovate",
+  "description": "Practical IT training and custom web & software development. Learn • Build • Deploy.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#FFFFFF",
+  "theme_color": "#0A5DB5",
+  "lang": "en-IN",
+  "icons": [
+    { "src": "/assets/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/assets/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
+  ]
+}

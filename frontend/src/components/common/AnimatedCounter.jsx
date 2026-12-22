@@ -1,39 +1,59 @@
 import React, { useEffect, useRef, useState } from 'react';
-import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
-gsap.registerPlugin(ScrollTrigger);
+const DURATION_MS = 1800;
 
+/**
+ * Counts up to `value` the first time it scrolls into view.
+ * Dependency-free (IntersectionObserver + requestAnimationFrame) and respects
+ * the visitor's "reduce motion" setting by showing the final number immediately.
+ */
 export default function AnimatedCounter({ value, prefix = '', suffix = '' }) {
-  const containerRef = useRef(null);
-  const [display, setDisplay] = useState('0');
-  const numericTarget = Number(value || 0);
-  const isFloat = !Number.isInteger(numericTarget);
+  const ref = useRef(null);
+  const target = Number(value || 0);
+  const isFloat = !Number.isInteger(target);
+  const format = (n) => (isFloat ? n.toFixed(1) : Math.round(n).toLocaleString('en-IN'));
+  const [display, setDisplay] = useState(() => format(0));
 
   useEffect(() => {
-    const obj = { val: 0 };
-    const anim = gsap.to(obj, {
-      val: numericTarget,
-      duration: 1.8,
-      ease: 'power2.out',
-      scrollTrigger: {
-        trigger: containerRef.current,
-        start: 'top 88%',
-        once: true,
-      },
-      onUpdate: () => {
-        if (isFloat) {
-          setDisplay(obj.val.toFixed(1));
-        } else {
-          setDisplay(Math.round(obj.val).toLocaleString('en-IN'));
+    const el = ref.current;
+    const reduceMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+    if (!el || reduceMotion || !('IntersectionObserver' in window)) {
+      setDisplay(format(target));
+      return undefined;
+    }
+
+    let frame = 0;
+    const run = () => {
+      const start = performance.now();
+      const tick = (now) => {
+        const t = Math.min((now - start) / DURATION_MS, 1);
+        const eased = 1 - (1 - t) ** 3; // ease-out
+        setDisplay(format(target * eased));
+        if (t < 1) frame = requestAnimationFrame(tick);
+      };
+      frame = requestAnimationFrame(tick);
+    };
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          observer.disconnect();
+          run();
         }
       },
-    });
-    return () => anim.kill();
-  }, [numericTarget, isFloat]);
+      { threshold: 0.4 }
+    );
+    observer.observe(el);
+
+    return () => {
+      observer.disconnect();
+      cancelAnimationFrame(frame);
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [target, isFloat]);
 
   return (
-    <span ref={containerRef} className="tabular-nums">
+    <span ref={ref} className="tabular-nums">
       {prefix}{display}{suffix}
     </span>
   );

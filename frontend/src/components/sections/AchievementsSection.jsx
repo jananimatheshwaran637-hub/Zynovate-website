@@ -17,14 +17,14 @@ export default function AchievementsSection() {
   const gridCols = visible.length === 3 ? 'sm:grid-cols-3' : 'sm:grid-cols-2 lg:grid-cols-4';
 
   return (
-    <section id="achievements" className="py-20 lg:py-24 bg-gradient-to-b from-zyn-deep/70 to-zyn-navy border-y border-zyn-cyan/15">
+    <section id="achievements" className="py-14 lg:py-20 bg-white">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center max-w-2xl mx-auto mb-14">
           <span className="text-xs font-bold uppercase tracking-[0.2em] text-zyn-green">
-            Live Database-Powered Milestones
+            Our Track Record
           </span>
-          <h2 className="font-display font-bold text-3xl sm:text-4xl text-white mt-2">
-            Our Growing <span className="text-zyn-cyan">Achievements</span>
+          <h2 className="font-display font-bold text-3xl sm:text-4xl text-zyn-ink mt-2">
+            Our Growing <span className="text-zyn-blue">Achievements</span>
           </h2>
         </div>
 
@@ -38,10 +38,10 @@ export default function AchievementsSection() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: idx * 0.08 }}
-                className="zyn-glass rounded-2xl p-7 text-center hover:border-zyn-green/50 transition"
+                className="zyn-card rounded-2xl p-7 text-center hover:border-zyn-green/50 transition"
               >
-                <div className="w-14 h-14 mx-auto rounded-2xl bg-zyn-royal/30 border border-zyn-cyan/30 flex items-center justify-center mb-4">
-                  <Icon className="w-7 h-7 text-zyn-cyan" />
+                <div className="w-14 h-14 mx-auto rounded-2xl bg-zyn-cloud border border-zyn-blue/30 flex items-center justify-center mb-4">
+                  <Icon className="w-7 h-7 text-zyn-blue" />
                 </div>
                 <div className="font-display font-bold text-3xl sm:text-4xl zyn-gradient-text mb-2">
                   <AnimatedCounter
@@ -50,9 +50,9 @@ export default function AchievementsSection() {
                     suffix={item.suffix || ''}
                   />
                 </div>
-                <div className="font-semibold text-white text-base">{item.label}</div>
+                <div className="font-semibold text-zyn-ink text-base">{item.label}</div>
                 {item.description && (
-                  <p className="text-xs text-slate-300 mt-1.5">{item.description}</p>
+                  <p className="text-xs text-zyn-body mt-1.5">{item.description}</p>
                 )}
               </motion.div>
             );

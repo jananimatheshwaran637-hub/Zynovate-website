@@ -4,7 +4,7 @@ import { TECH_BRAND_LOGOS } from '../common/TechLogos';
 
 export default function TechStackSection() {
   return (
-    <section id="technologies" className="py-16 lg:py-20 bg-zyn-deep/50 border-y border-zyn-cyan/10">
+    <section id="technologies" className="py-14 lg:py-20 bg-white">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <motion.div
           initial={{ opacity: 0, y: 18 }}
@@ -12,10 +12,10 @@ export default function TechStackSection() {
           viewport={{ once: true }}
           className="text-center mb-12"
         >
-          <span className="text-xs font-bold uppercase tracking-[0.2em] text-zyn-cyan">
-            Core Engineering &amp; Training Stack
+          <span className="text-xs font-bold uppercase tracking-[0.2em] text-zyn-blue">
+            Tools &amp; Technologies
           </span>
-          <h2 className="font-display font-bold text-3xl sm:text-4xl text-white mt-2">
+          <h2 className="font-display font-bold text-3xl sm:text-4xl text-zyn-ink mt-2">
             Technologies <span className="text-zyn-green">We Use &amp; Teach</span>
           </h2>
         </motion.div>
@@ -29,11 +29,11 @@ export default function TechStackSection() {
               viewport={{ once: true }}
               transition={{ delay: idx * 0.03 }}
               whileHover={{ y: -6 }}
-              className="zyn-glass rounded-2xl p-4 flex flex-col items-center justify-center gap-2.5 hover:border-zyn-cyan/60 transition"
+              className="zyn-card rounded-2xl p-4 flex flex-col items-center justify-center gap-2.5 hover:border-zyn-blue/60 transition"
             >
               {tech.svg}
-              <span className="text-xs font-semibold text-slate-100 text-center">{tech.name}</span>
-              <span className="text-[10px] text-zyn-cyan/80 uppercase tracking-wider">{tech.category}</span>
+              <span className="text-xs font-semibold text-zyn-body text-center">{tech.name}</span>
+              <span className="text-[10px] text-zyn-blue uppercase tracking-wider">{tech.category}</span>
             </motion.div>
           ))}
         </div>

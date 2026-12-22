@@ -22,7 +22,10 @@ export const TECH_BRAND_LOGOS = [
   { name: 'Git & APIs', category: 'DevOps', color: '#00D4FF', svg: (<svg viewBox="0 0 64 64" className="w-11 h-11" aria-label="Git and APIs"><rect x="8" y="8" width="48" height="48" rx="12" fill="#07223B" stroke="#00D4FF" strokeWidth="2.5"/><text x="32" y="38" textAnchor="middle" fill="#00D4FF" fontSize="14" fontWeight="800" fontFamily="monospace">API</text></svg>) },
 ];
 
-export function ServiceIcon({ iconKey, className = 'w-6 h-6 text-zyn-cyan' }) {
+/** Finds a brand logo entry by its exact name (e.g. 'Python'). */
+export const getTechLogo = (name) => TECH_BRAND_LOGOS.find((tech) => tech.name === name);
+
+export function ServiceIcon({ iconKey, className = 'w-6 h-6 text-zyn-blue' }) {
   const map = {
     business: Globe, ecommerce: ShoppingCart, webapp: AppWindow, redesign: RefreshCw,
     cms: FileEdit, landing: Rocket, api: Plug, whatsapp: MessageCircle, software: Cpu,
@@ -33,7 +36,7 @@ export function ServiceIcon({ iconKey, className = 'w-6 h-6 text-zyn-cyan' }) {
   return <Icon className={className} />;
 }
 
-export function CourseIcon({ iconKey, className = 'w-6 h-6 text-zyn-cyan' }) {
+export function CourseIcon({ iconKey, className = 'w-6 h-6 text-zyn-blue' }) {
   const map = { fullstack: Layers, analytics: BarChart3, aiml: BrainCircuit, programming: Terminal, excel: Table2, python: Code2 };
   const Icon = map[iconKey] || Code2;
   return <Icon className={className} />;

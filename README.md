@@ -25,6 +25,30 @@
    - Upgraded `TrainingVideoSection.jsx` into a futuristic, responsive promotional video gallery supporting YouTube embeds and uploaded MP4/WebM/MOV files, with auto-thumbnails, category filters, and play controls.
    - Added `/admin/videos` (**Promo Videos**) in the Admin Dashboard so new AI promotional videos can be added anytime without editing code.
 
+4. **Light Theme Redesign & SEO (homepage now follows the approved design):**
+   - New light theme (white surfaces with navy, blue and green accents), simplified header (Home · Courses · Services · About · Contact + Get Started), new hero, "Our Offerings" cards and capabilities strip. Services show the first 6 cards with a "Show all" button.
+   - Complete SEO setup: meta/Open Graph/Twitter tags, branded 1200×630 share image, web manifest and icons, JSON-LD structured data (organization, courses, services, FAQ), `sitemap.xml`, a no-JavaScript fallback and `noindex` on admin/login/404 pages.
+   - Faster pages: admin code is lazy-loaded, GSAP was removed, logos are optimized. Accessibility: keyboard-accessible modals (Escape, focus trap), labelled form fields, AA colour contrast.
+
+---
+
+## Design System & SEO (frontend)
+
+**Colours.** The whole palette lives in `frontend/tailwind.config.js` under `zyn-*` (ink, body, muted · blue, deep, sky · green, leaf, teal · mist, cloud, mint, line). Use only these tokens. Shared component styles are in `frontend/src/index.css`: `.zyn-card`, `.zyn-btn-primary` (blue), `.zyn-btn-green`, `.zyn-btn-outline`, `.zyn-band`. Green is for learning actions, blue for service/quote actions. Use `text-zyn-green` / `text-zyn-blue` for text (verified AA contrast); the bright `zyn-leaf` is decoration only.
+
+**Hero copy.** `hero_heading` / `hero_subtitle` are editable under *Admin → Website & Media*. The old seeded wording is ignored automatically (`src/utils/brand.js`), so no database update is needed.
+
+**SEO files.**
+| What | Where |
+|---|---|
+| Title, description, Open Graph, Twitter, icons | `frontend/index.html` |
+| JSON-LD, `<noscript>` fallback, `sitemap.xml` (generated on every build) | `frontend/vite-plugin-seo.js` + `frontend/src/seo/structuredData.js` |
+| JSON-LD refreshed from live admin data in the browser | `frontend/src/hooks/useStructuredData.js` |
+| `noindex` for admin, login and 404 pages | `frontend/src/hooks/usePageMeta.js` (+ Nginx `X-Robots-Tag` for `/admin`) |
+| Share image / icons / manifest | `frontend/public/assets/og-image.png`, `icon-*.png`, `frontend/public/site.webmanifest` |
+
+The build-time JSON-LD and `<noscript>` text come from the defaults in `src/config/siteConfig.js`, so rebuild (`npm run build`) after changing those defaults. After deploying, submit `https://zynovatetechnologies.com/sitemap.xml` in Google Search Console and add the business address/map listing if you want local search visibility.
+
 ---
 
 ## Local Setup & Run Commands

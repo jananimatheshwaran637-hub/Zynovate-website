@@ -64,7 +64,7 @@ export default function TrainingVideoSection() {
       : 'https://www.instagram.com/zynovatetechnologies?hvrq=MnF4OGd3ZmdqdHg3';
 
   return (
-    <section id="promo-videos" className="py-20 lg:py-24 relative overflow-hidden">
+    <section id="promo-videos" className="py-14 lg:py-20 bg-zyn-mist relative overflow-hidden">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -72,15 +72,15 @@ export default function TrainingVideoSection() {
           viewport={{ once: true }}
           className="text-center max-w-3xl mx-auto mb-10"
         >
-          <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-zyn-cyan/10 border border-zyn-cyan/30 text-xs font-bold uppercase tracking-[0.18em] text-zyn-cyan">
+          <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-zyn-cloud border border-zyn-blue/30 text-xs font-bold uppercase tracking-[0.18em] text-zyn-blue">
             <Sparkles className="w-3.5 h-3.5 text-zyn-green" />
-            AI-Powered Promotional Showcase
+            Watch &amp; Learn
           </span>
-          <h2 className="font-display font-bold text-3xl sm:text-4xl text-white mt-3">
-            Experience <span className="zyn-gradient-text">Zynovate Technologies</span> in Motion
+          <h2 className="font-display font-bold text-3xl sm:text-4xl text-zyn-ink mt-3">
+            See <span className="zyn-gradient-text">Zynovate</span> in Action
           </h2>
-          <p className="mt-3 text-slate-300 text-sm sm:text-base">
-            Explore our AI-crafted brand films, course spotlights, and real-world software engineering showcases.
+          <p className="mt-3 text-zyn-body text-sm sm:text-base">
+            Brand films, course spotlights and real-world project showcases from our team.
           </p>
         </motion.div>
 
@@ -93,8 +93,8 @@ export default function TrainingVideoSection() {
                 onClick={() => setActiveCategory(cat)}
                 className={`px-4 py-1.5 rounded-full text-xs font-semibold transition ${
                   activeCategory === cat
-                    ? 'bg-gradient-to-r from-zyn-cyan to-zyn-green text-slate-950 shadow-glow'
-                    : 'zyn-glass text-slate-300 hover:text-white hover:border-zyn-cyan/50'
+                    ? 'zyn-btn-green text-white shadow-soft'
+                    : 'zyn-card text-zyn-body hover:text-zyn-ink hover:border-zyn-blue/50'
                 }`}
               >
                 {cat}
@@ -105,8 +105,8 @@ export default function TrainingVideoSection() {
 
         {activeVideo ? (
           <div className="space-y-8">
-            <div className="rounded-3xl overflow-hidden zyn-glass border border-zyn-cyan/30 shadow-glow">
-              <div className="relative aspect-video bg-zyn-navy flex items-center justify-center">
+            <div className="rounded-3xl overflow-hidden zyn-card border border-zyn-blue/30 shadow-soft">
+              <div className="relative aspect-video bg-zyn-ink flex items-center justify-center">
                 {playing ? (
                   activeVideo.isYouTube ? (
                     <iframe
@@ -127,7 +127,7 @@ export default function TrainingVideoSection() {
                     />
                   )
                 ) : (
-                  <div className="relative w-full h-full flex flex-col items-center justify-center p-6 text-center bg-gradient-to-br from-zyn-royal/35 via-zyn-deep to-zyn-navy">
+                  <div className="relative w-full h-full flex flex-col items-center justify-center p-6 text-center bg-gradient-to-br from-zyn-deep via-zyn-blue/80 to-zyn-ink">
                     {activeVideo.resolvedThumbnail && (
                       <img
                         src={activeVideo.resolvedThumbnail}
@@ -135,17 +135,17 @@ export default function TrainingVideoSection() {
                         className="absolute inset-0 w-full h-full object-cover opacity-45"
                       />
                     )}
-                    <div className="absolute inset-0 bg-gradient-to-t from-zyn-navy/90 via-zyn-navy/35 to-transparent" />
+                    <div className="absolute inset-0 bg-gradient-to-t from-zyn-ink/90 via-zyn-ink/35 to-transparent" />
                     <div className="relative z-10 flex flex-col items-center gap-4 max-w-xl">
                       <button
                         type="button"
                         onClick={() => setPlaying(true)}
                         aria-label={`Play ${activeVideo.title}`}
-                        className="w-20 h-20 rounded-full zyn-btn-primary flex items-center justify-center shadow-glow hover:scale-105 transition-transform"
+                        className="w-20 h-20 rounded-full zyn-btn-primary flex items-center justify-center shadow-soft hover:scale-105 transition-transform"
                       >
                         <Play className="w-9 h-9 text-white fill-white ml-1" />
                       </button>
-                      <span className="text-xs font-semibold uppercase tracking-widest text-zyn-cyan">
+                      <span className="text-xs font-semibold uppercase tracking-widest text-white">
                         Click to Play Promotional Video
                       </span>
                     </div>
@@ -153,21 +153,21 @@ export default function TrainingVideoSection() {
                 )}
               </div>
 
-              <div className="p-6 sm:p-7 flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-t border-white/10">
+              <div className="p-6 sm:p-7 flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-t border-zyn-line">
                 <div className="space-y-1.5">
                   <div className="flex flex-wrap items-center gap-2">
-                    <span className="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-zyn-cyan/15 text-zyn-cyan border border-zyn-cyan/30">
+                    <span className="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-zyn-cloud text-zyn-blue border border-zyn-blue/30">
                       {activeVideo.category || 'AI Promo'}
                     </span>
                     {activeVideo.duration_label && (
-                      <span className="inline-flex items-center gap-1 text-xs text-slate-400">
+                      <span className="inline-flex items-center gap-1 text-xs text-zyn-muted">
                         <Clock className="w-3.5 h-3.5" /> {activeVideo.duration_label}
                       </span>
                     )}
                   </div>
-                  <h3 className="font-display font-bold text-xl sm:text-2xl text-white">{activeVideo.title}</h3>
+                  <h3 className="font-display font-bold text-xl sm:text-2xl text-zyn-ink">{activeVideo.title}</h3>
                   {activeVideo.description && (
-                    <p className="text-sm text-slate-300 leading-relaxed max-w-3xl">{activeVideo.description}</p>
+                    <p className="text-sm text-zyn-body leading-relaxed max-w-3xl">{activeVideo.description}</p>
                   )}
                 </div>
               </div>
@@ -185,42 +185,44 @@ export default function TrainingVideoSection() {
                         setSelectedId(vid.id);
                         setPlaying(true);
                       }}
-                      className={`text-left rounded-2xl overflow-hidden zyn-glass transition group ${
+                      className={`text-left rounded-2xl overflow-hidden zyn-card transition group ${
                         isCurrent
-                          ? 'border-zyn-green/70 ring-1 ring-zyn-green/40 shadow-glow-green'
-                          : 'border-zyn-cyan/20 hover:border-zyn-cyan/60'
+                          ? 'border-zyn-green/70 ring-1 ring-zyn-green/40 shadow-soft'
+                          : 'border-zyn-blue/20 hover:border-zyn-blue/60'
                       }`}
                     >
-                      <div className="relative aspect-video bg-zyn-deep flex items-center justify-center overflow-hidden">
+                      <div className="relative aspect-video bg-zyn-cloud flex items-center justify-center overflow-hidden">
                         {vid.resolvedThumbnail ? (
                           <img
                             src={vid.resolvedThumbnail}
                             alt={vid.title}
-                            className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300 opacity-80"
+                            loading="lazy"
+                            decoding="async"
+                            className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300 "
                           />
                         ) : (
-                          <div className="w-full h-full bg-gradient-to-br from-zyn-royal/30 to-zyn-navy flex items-center justify-center">
-                            <Film className="w-10 h-10 text-zyn-cyan/60" />
+                          <div className="w-full h-full bg-gradient-to-br from-zyn-cloud to-zyn-mint flex items-center justify-center">
+                            <Film className="w-10 h-10 text-zyn-blue/60" />
                           </div>
                         )}
-                        <div className="absolute inset-0 bg-zyn-navy/40 flex items-center justify-center">
-                          <span className="w-12 h-12 rounded-full zyn-btn-primary flex items-center justify-center shadow-glow group-hover:scale-110 transition-transform">
+                        <div className="absolute inset-0 bg-zyn-ink/25 flex items-center justify-center">
+                          <span className="w-12 h-12 rounded-full zyn-btn-primary flex items-center justify-center shadow-soft group-hover:scale-110 transition-transform">
                             <Play className="w-5 h-5 text-white fill-white ml-0.5" />
                           </span>
                         </div>
                         {vid.duration_label && (
-                          <span className="absolute bottom-2 right-2 px-2 py-0.5 rounded bg-zyn-navy/85 text-[11px] font-mono text-white">
+                          <span className="absolute bottom-2 right-2 px-2 py-0.5 rounded bg-zyn-ink/85 text-[11px] font-mono text-white">
                             {vid.duration_label}
                           </span>
                         )}
                       </div>
                       <div className="p-4 space-y-1.5">
-                        <span className="text-[10px] font-bold uppercase tracking-widest text-zyn-cyan">
+                        <span className="text-[10px] font-bold uppercase tracking-widest text-zyn-blue">
                           {vid.category || 'AI Promo'}
                         </span>
-                        <h4 className="font-display font-bold text-sm text-white line-clamp-1">{vid.title}</h4>
+                        <h4 className="font-display font-bold text-sm text-zyn-ink line-clamp-1">{vid.title}</h4>
                         {vid.description && (
-                          <p className="text-xs text-slate-400 line-clamp-2">{vid.description}</p>
+                          <p className="text-xs text-zyn-muted line-clamp-2">{vid.description}</p>
                         )}
                       </div>
                     </button>
@@ -230,23 +232,23 @@ export default function TrainingVideoSection() {
             )}
           </div>
         ) : (
-          <div className="relative rounded-3xl overflow-hidden zyn-glass border border-zyn-cyan/30 shadow-glow p-8 sm:p-12 text-center zyn-grid-bg">
+          <div className="relative rounded-3xl overflow-hidden zyn-card border border-zyn-blue/30 shadow-soft p-8 sm:p-12 text-center zyn-grid-bg">
             <div className="max-w-2xl mx-auto space-y-5">
-              <div className="w-16 h-16 mx-auto rounded-2xl bg-zyn-cyan/15 border border-zyn-cyan/40 flex items-center justify-center shadow-glow">
-                <Tv className="w-8 h-8 text-zyn-cyan" />
+              <div className="w-16 h-16 mx-auto rounded-2xl bg-zyn-cloud border border-zyn-blue/40 flex items-center justify-center shadow-soft">
+                <Tv className="w-8 h-8 text-zyn-blue" />
               </div>
-              <h3 className="font-display font-bold text-2xl sm:text-3xl text-white">
-                AI Promotional Video Gallery Ready
+              <h3 className="font-display font-bold text-2xl sm:text-3xl text-zyn-ink">
+                Follow Our Latest Videos
               </h3>
-              <p className="text-sm sm:text-base text-slate-300 leading-relaxed">
-                Our AI-powered promotional videos and technical reels are published directly through our dynamic video showcase. Watch our latest updates on YouTube and Instagram, or add videos anytime from the Admin Dashboard.
+              <p className="text-sm sm:text-base text-zyn-body leading-relaxed">
+                Watch course spotlights, project showcases and tech reels on our YouTube channel and Instagram.
               </p>
               <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
                 <a
                   href={youtubeChannel}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="zyn-btn-primary inline-flex items-center gap-2 px-6 py-3 rounded-xl text-sm font-bold text-white shadow-glow"
+                  className="zyn-btn-primary inline-flex items-center gap-2 px-6 py-3 rounded-xl text-sm font-bold text-white shadow-soft"
                 >
                   <Youtube className="w-4 h-4" /> Visit Our YouTube Channel
                 </a>
@@ -254,7 +256,7 @@ export default function TrainingVideoSection() {
                   href={instagramUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 px-6 py-3 rounded-xl text-sm font-semibold text-zyn-green border border-zyn-green/40 bg-zyn-green/10 hover:bg-zyn-green/20 transition"
+                  className="inline-flex items-center gap-2 px-6 py-3 rounded-xl text-sm font-semibold text-zyn-green border border-zyn-green/40 bg-zyn-mint hover:bg-white hover:border-zyn-green transition"
                 >
                   <Instagram className="w-4 h-4" /> Watch Reels on Instagram
                 </a>

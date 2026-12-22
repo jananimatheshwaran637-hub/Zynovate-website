@@ -60,42 +60,42 @@ export default function ProjectsManager() {
     <div className="space-y-8">
       <h1 className="font-display font-bold text-2xl">Projects & Portfolio Manager</h1>
 
-      <form onSubmit={handleSubmit} className="zyn-glass rounded-2xl p-6 space-y-4">
+      <form onSubmit={handleSubmit} className="zyn-card rounded-2xl p-6 space-y-4">
         <div className="grid sm:grid-cols-3 gap-3">
-          <input required placeholder="Project Title" value={form.title} onChange={(e) => setForm({ ...form, title: e.target.value })} className="rounded-lg bg-zyn-navy border border-white/15 px-3 py-2 text-sm" />
-          <input required placeholder="Category" value={form.category} onChange={(e) => setForm({ ...form, category: e.target.value })} className="rounded-lg bg-zyn-navy border border-white/15 px-3 py-2 text-sm" />
-          <input type="number" placeholder="Project Value (INR)" value={form.project_value_inr} onChange={(e) => setForm({ ...form, project_value_inr: e.target.value })} className="rounded-lg bg-zyn-navy border border-white/15 px-3 py-2 text-sm" />
+          <input required placeholder="Project Title" value={form.title} onChange={(e) => setForm({ ...form, title: e.target.value })} className="rounded-lg bg-white border border-zyn-line px-3 py-2 text-sm" />
+          <input required placeholder="Category" value={form.category} onChange={(e) => setForm({ ...form, category: e.target.value })} className="rounded-lg bg-white border border-zyn-line px-3 py-2 text-sm" />
+          <input type="number" placeholder="Project Value (INR)" value={form.project_value_inr} onChange={(e) => setForm({ ...form, project_value_inr: e.target.value })} className="rounded-lg bg-white border border-zyn-line px-3 py-2 text-sm" />
         </div>
-        <textarea required rows={2} placeholder="Project Description" value={form.description} onChange={(e) => setForm({ ...form, description: e.target.value })} className="w-full rounded-lg bg-zyn-navy border border-white/15 px-3 py-2 text-sm" />
+        <textarea required rows={2} placeholder="Project Description" value={form.description} onChange={(e) => setForm({ ...form, description: e.target.value })} className="w-full rounded-lg bg-white border border-zyn-line px-3 py-2 text-sm" />
         <div className="grid sm:grid-cols-3 gap-3">
-          <input placeholder="Technologies (comma-separated)" value={form.techText} onChange={(e) => setForm({ ...form, techText: e.target.value })} className="rounded-lg bg-zyn-navy border border-white/15 px-3 py-2 text-sm" />
-          <input placeholder="Live Demo URL" value={form.live_demo_url} onChange={(e) => setForm({ ...form, live_demo_url: e.target.value })} className="rounded-lg bg-zyn-navy border border-white/15 px-3 py-2 text-sm" />
-          <select value={form.status} onChange={(e) => setForm({ ...form, status: e.target.value })} className="rounded-lg bg-zyn-navy border border-white/15 px-3 py-2 text-sm">
+          <input placeholder="Technologies (comma-separated)" value={form.techText} onChange={(e) => setForm({ ...form, techText: e.target.value })} className="rounded-lg bg-white border border-zyn-line px-3 py-2 text-sm" />
+          <input placeholder="Live Demo URL" value={form.live_demo_url} onChange={(e) => setForm({ ...form, live_demo_url: e.target.value })} className="rounded-lg bg-white border border-zyn-line px-3 py-2 text-sm" />
+          <select value={form.status} onChange={(e) => setForm({ ...form, status: e.target.value })} className="rounded-lg bg-white border border-zyn-line px-3 py-2 text-sm">
             <option value="Completed">Completed</option>
             <option value="Featured">Featured</option>
             <option value="In Progress">In Progress</option>
           </select>
         </div>
         <div className="flex flex-wrap items-center gap-4">
-          <input type="file" accept="image/*" onChange={(e) => setForm({ ...form, image: e.target.files[0] })} className="text-xs text-slate-300" />
+          <input type="file" accept="image/*" onChange={(e) => setForm({ ...form, image: e.target.files[0] })} className="text-xs text-zyn-body" />
           <button type="submit" className="zyn-btn-primary px-5 py-2.5 rounded-xl text-xs font-bold inline-flex items-center gap-1.5">
             <Plus className="w-4 h-4" /> {editingId ? 'Update Project' : 'Add Project'}
           </button>
-          {editingId && <button type="button" onClick={() => { setEditingId(null); setForm(EMPTY); }} className="text-xs text-slate-400">Cancel</button>}
+          {editingId && <button type="button" onClick={() => { setEditingId(null); setForm(EMPTY); }} className="text-xs text-zyn-muted">Cancel</button>}
         </div>
       </form>
 
       <div className="grid md:grid-cols-2 gap-4">
         {projects.map((p) => (
-          <div key={p.id} className="zyn-glass rounded-2xl p-5 flex items-start justify-between gap-4">
+          <div key={p.id} className="zyn-card rounded-2xl p-5 flex items-start justify-between gap-4">
             <div>
-              <h3 className="font-bold text-white">{p.title}</h3>
+              <h3 className="font-bold text-zyn-ink">{p.title}</h3>
               <p className="text-xs text-zyn-green mt-0.5">{p.category} • ₹{Number(p.project_value_inr).toLocaleString('en-IN')}+ • {p.status}</p>
-              <p className="text-xs text-slate-300 mt-1">{p.description}</p>
+              <p className="text-xs text-zyn-body mt-1">{p.description}</p>
             </div>
             <div className="flex items-center gap-2 shrink-0">
-              <button type="button" onClick={() => startEdit(p)} className="p-2 rounded-lg bg-zyn-cyan/15 text-zyn-cyan"><Edit3 className="w-4 h-4" /></button>
-              <button type="button" onClick={() => remove(p.id)} className="p-2 rounded-lg bg-red-500/15 text-red-400"><Trash2 className="w-4 h-4" /></button>
+              <button type="button" onClick={() => startEdit(p)} className="p-2 rounded-lg bg-zyn-cloud text-zyn-blue"><Edit3 className="w-4 h-4" /></button>
+              <button type="button" onClick={() => remove(p.id)} className="p-2 rounded-lg bg-red-50 text-red-600"><Trash2 className="w-4 h-4" /></button>
             </div>
           </div>
         ))}

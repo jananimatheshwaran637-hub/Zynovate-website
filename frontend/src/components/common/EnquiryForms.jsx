@@ -3,6 +3,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { Code, GraduationCap, CheckCircle2, AlertCircle, MessageCircle, X, ShieldAlert } from 'lucide-react';
 import api from '../../services/api';
 import { useSite } from '../../context/SiteContext';
+import useModalA11y from '../../hooks/useModalA11y';
 import {
   buildWhatsAppUrl,
   buildServiceEnquiryMessage,
@@ -10,7 +11,7 @@ import {
 } from '../../utils/whatsapp';
 
 const inputClass =
-  'w-full rounded-xl bg-zyn-navy/85 border border-zyn-cyan/25 px-4 py-2.5 text-sm text-white placeholder-slate-400 focus:outline-none focus:border-zyn-cyan focus:ring-1 focus:ring-zyn-cyan';
+  'w-full rounded-xl bg-zyn-mist border border-zyn-blue/25 px-4 py-2.5 text-sm text-zyn-ink placeholder-zyn-muted/60 focus:outline-none focus:border-zyn-blue focus:ring-1 focus:ring-zyn-blue';
 
 const isValidPhoneDigits = (raw) => {
   const digits = String(raw || '').replace(/\D/g, '');
@@ -133,13 +134,13 @@ export function CourseEnquiryForm({ preselectedCourse = '', onSuccess }) {
 
   return (
     <form onSubmit={handleSubmit} className="space-y-4">
-      <div className="flex items-center gap-3 pb-3 border-b border-white/10">
-        <div className="w-11 h-11 rounded-xl bg-zyn-green/15 border border-zyn-green/35 flex items-center justify-center shrink-0">
+      <div className="flex items-center gap-3 pb-3 border-b border-zyn-line">
+        <div className="w-11 h-11 rounded-xl bg-zyn-mint border border-zyn-green/35 flex items-center justify-center shrink-0">
           <GraduationCap className="w-6 h-6 text-zyn-green" />
         </div>
         <div>
           <span className="text-[11px] font-bold uppercase tracking-widest text-zyn-green">Course Enquiry Form</span>
-          <h3 className="font-display font-bold text-xl text-white">Enquire About Courses</h3>
+          <h3 className="font-display font-bold text-xl text-zyn-ink">Enquire About Courses</h3>
         </div>
       </div>
 
@@ -147,36 +148,36 @@ export function CourseEnquiryForm({ preselectedCourse = '', onSuccess }) {
 
       <div className="grid sm:grid-cols-2 gap-3.5">
         <div>
-          <label className="block text-xs font-semibold text-slate-200 mb-1">Full Name *</label>
-          <input required type="text" placeholder="Your full name" value={form.full_name} onChange={(e) => setForm({ ...form, full_name: e.target.value })} className={inputClass} />
+          <label htmlFor="course-full_name" className="block text-xs font-semibold text-zyn-body mb-1">Full Name *</label>
+          <input id="course-full_name" required type="text" placeholder="Your full name" value={form.full_name} onChange={(e) => setForm({ ...form, full_name: e.target.value })} autoComplete="name" className={inputClass} />
         </div>
         <div>
-          <label className="block text-xs font-semibold text-slate-200 mb-1">Email *</label>
-          <input required type="email" placeholder="you@email.com" value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} className={inputClass} />
-        </div>
-      </div>
-
-      <div className="grid sm:grid-cols-2 gap-3.5">
-        <div>
-          <label className="block text-xs font-semibold text-slate-200 mb-1">WhatsApp Number *</label>
-          <input required type="tel" placeholder="10-digit WhatsApp number" value={form.whatsapp_number} onChange={(e) => setForm({ ...form, whatsapp_number: e.target.value })} className={inputClass} />
-        </div>
-        <div>
-          <label className="block text-xs font-semibold text-slate-200 mb-1">City *</label>
-          <input required type="text" placeholder="e.g., Coimbatore / Tiruppur / Chennai" value={form.city} onChange={(e) => setForm({ ...form, city: e.target.value })} className={inputClass} />
+          <label htmlFor="course-email" className="block text-xs font-semibold text-zyn-body mb-1">Email *</label>
+          <input id="course-email" required type="email" placeholder="you@email.com" value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} autoComplete="email" className={inputClass} />
         </div>
       </div>
 
       <div className="grid sm:grid-cols-2 gap-3.5">
         <div>
-          <label className="block text-xs font-semibold text-slate-200 mb-1">Qualification *</label>
-          <input required type="text" placeholder="e.g., B.E CSE / B.Sc / BCA / Working" value={form.qualification} onChange={(e) => setForm({ ...form, qualification: e.target.value })} className={inputClass} />
+          <label htmlFor="course-whatsapp_number" className="block text-xs font-semibold text-zyn-body mb-1">WhatsApp Number *</label>
+          <input id="course-whatsapp_number" required type="tel" placeholder="10-digit WhatsApp number" value={form.whatsapp_number} onChange={(e) => setForm({ ...form, whatsapp_number: e.target.value })} autoComplete="tel" className={inputClass} />
         </div>
         <div>
-          <label className="block text-xs font-semibold text-slate-200 mb-1">Interested Course *</label>
-          <select value={form.interested_course} onChange={(e) => setForm({ ...form, interested_course: e.target.value })} className={inputClass}>
+          <label htmlFor="course-city" className="block text-xs font-semibold text-zyn-body mb-1">City *</label>
+          <input id="course-city" required type="text" placeholder="e.g., Coimbatore / Tiruppur / Chennai" value={form.city} onChange={(e) => setForm({ ...form, city: e.target.value })} autoComplete="address-level2" className={inputClass} />
+        </div>
+      </div>
+
+      <div className="grid sm:grid-cols-2 gap-3.5">
+        <div>
+          <label htmlFor="course-qualification" className="block text-xs font-semibold text-zyn-body mb-1">Qualification *</label>
+          <input id="course-qualification" required type="text" placeholder="e.g., B.E CSE / B.Sc / BCA / Working" value={form.qualification} onChange={(e) => setForm({ ...form, qualification: e.target.value })} className={inputClass} />
+        </div>
+        <div>
+          <label htmlFor="course-interested_course" className="block text-xs font-semibold text-zyn-body mb-1">Interested Course *</label>
+          <select id="course-interested_course" value={form.interested_course} onChange={(e) => setForm({ ...form, interested_course: e.target.value })} className={inputClass}>
             {courseOptions.map((opt) => (
-              <option key={opt} value={opt} className="bg-zyn-navy">{opt}</option>
+              <option key={opt} value={opt} className="bg-white">{opt}</option>
             ))}
           </select>
         </div>
@@ -184,47 +185,47 @@ export function CourseEnquiryForm({ preselectedCourse = '', onSuccess }) {
 
       <div className="grid sm:grid-cols-3 gap-3.5">
         <div>
-          <label className="block text-xs font-semibold text-slate-200 mb-1">Preferred Learning Mode *</label>
-          <select value={form.preferred_learning_mode} onChange={(e) => setForm({ ...form, preferred_learning_mode: e.target.value })} className={inputClass}>
-            <option value="Online" className="bg-zyn-navy">Online</option>
-            <option value="Offline" className="bg-zyn-navy">Offline (Classroom)</option>
-            <option value="Hybrid" className="bg-zyn-navy">Hybrid</option>
+          <label htmlFor="course-preferred_learning_mode" className="block text-xs font-semibold text-zyn-body mb-1">Preferred Learning Mode *</label>
+          <select id="course-preferred_learning_mode" value={form.preferred_learning_mode} onChange={(e) => setForm({ ...form, preferred_learning_mode: e.target.value })} className={inputClass}>
+            <option value="Online" className="bg-white">Online</option>
+            <option value="Offline" className="bg-white">Offline (Classroom)</option>
+            <option value="Hybrid" className="bg-white">Hybrid</option>
           </select>
         </div>
         <div>
-          <label className="block text-xs font-semibold text-slate-200 mb-1">Duration Preference *</label>
-          <select value={form.duration_preference} onChange={(e) => setForm({ ...form, duration_preference: e.target.value })} className={inputClass}>
-            <option value="Fast Track" className="bg-zyn-navy">Fast Track</option>
-            <option value="Regular Track (Weekdays)" className="bg-zyn-navy">Regular Track (Weekdays)</option>
-            <option value="Weekend Batch" className="bg-zyn-navy">Weekend Batch</option>
-            <option value="Flexible / Need Guidance" className="bg-zyn-navy">Flexible / Need Guidance</option>
+          <label htmlFor="course-duration_preference" className="block text-xs font-semibold text-zyn-body mb-1">Duration Preference *</label>
+          <select id="course-duration_preference" value={form.duration_preference} onChange={(e) => setForm({ ...form, duration_preference: e.target.value })} className={inputClass}>
+            <option value="Fast Track" className="bg-white">Fast Track</option>
+            <option value="Regular Track (Weekdays)" className="bg-white">Regular Track (Weekdays)</option>
+            <option value="Weekend Batch" className="bg-white">Weekend Batch</option>
+            <option value="Flexible / Need Guidance" className="bg-white">Flexible / Need Guidance</option>
           </select>
         </div>
         <div>
-          <label className="block text-xs font-semibold text-slate-200 mb-1">Skill Level *</label>
-          <select value={form.skill_level} onChange={(e) => setForm({ ...form, skill_level: e.target.value })} className={inputClass}>
-            <option value="Beginner" className="bg-zyn-navy">Beginner</option>
-            <option value="Intermediate" className="bg-zyn-navy">Intermediate</option>
-            <option value="Advanced" className="bg-zyn-navy">Advanced</option>
+          <label htmlFor="course-skill_level" className="block text-xs font-semibold text-zyn-body mb-1">Skill Level *</label>
+          <select id="course-skill_level" value={form.skill_level} onChange={(e) => setForm({ ...form, skill_level: e.target.value })} className={inputClass}>
+            <option value="Beginner" className="bg-white">Beginner</option>
+            <option value="Intermediate" className="bg-white">Intermediate</option>
+            <option value="Advanced" className="bg-white">Advanced</option>
           </select>
         </div>
       </div>
 
       <div>
-        <label className="block text-xs font-semibold text-slate-200 mb-1">Message (Optional)</label>
-        <textarea rows={3} placeholder="Share your career goals, preferred start date, or questions..." value={form.message} onChange={(e) => setForm({ ...form, message: e.target.value })} className={inputClass} />
+        <label htmlFor="course-message" className="block text-xs font-semibold text-zyn-body mb-1">Message (Optional)</label>
+        <textarea id="course-message" rows={3} placeholder="Share your career goals, preferred start date, or questions..." value={form.message} onChange={(e) => setForm({ ...form, message: e.target.value })} className={inputClass} />
       </div>
 
       {state.error && (
         <div
           className={`p-3 rounded-xl text-xs space-y-2 border ${
             state.duplicate
-              ? 'bg-amber-500/15 border-amber-400/45 text-amber-100'
-              : 'bg-red-500/15 border-red-500/40 text-red-200'
+              ? 'bg-amber-50 border-amber-300 text-amber-900'
+              : 'bg-red-50 border-red-300 text-red-800'
           }`}
         >
           <div className="flex items-start gap-2">
-            {state.duplicate ? <ShieldAlert className="w-4 h-4 shrink-0 mt-0.5 text-amber-300" /> : <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" />}
+            {state.duplicate ? <ShieldAlert className="w-4 h-4 shrink-0 mt-0.5 text-amber-600" /> : <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" />}
             <span>{state.error}</span>
           </div>
           {state.waLink && (
@@ -236,7 +237,7 @@ export function CourseEnquiryForm({ preselectedCourse = '', onSuccess }) {
       )}
 
       {state.success && (
-        <div className="p-3.5 rounded-xl bg-zyn-green/15 border border-zyn-green/40 text-xs text-green-100 space-y-2">
+        <div className="p-3.5 rounded-xl bg-zyn-mint border border-zyn-green/40 text-xs text-zyn-ink space-y-2">
           <div className="flex items-start gap-2"><CheckCircle2 className="w-4 h-4 text-zyn-green shrink-0 mt-0.5" /><span>{state.success}</span></div>
           {state.waLink && (
             <a href={state.waLink} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 font-bold text-zyn-green underline">
@@ -246,7 +247,7 @@ export function CourseEnquiryForm({ preselectedCourse = '', onSuccess }) {
         </div>
       )}
 
-      <button type="submit" disabled={state.loading} className="w-full py-3.5 rounded-xl font-bold text-slate-950 bg-gradient-to-r from-zyn-cyan to-zyn-green hover:opacity-95 shadow-glow-green transition disabled:opacity-60">
+      <button type="submit" disabled={state.loading} className="w-full py-3.5 rounded-xl font-bold text-white zyn-btn-green hover:opacity-95 shadow-soft transition disabled:opacity-60">
         {state.loading ? 'Submitting Enquiry...' : 'Submit Course Enquiry'}
       </button>
     </form>
@@ -360,13 +361,13 @@ export function ServiceEnquiryForm({ preselectedService = '', onSuccess }) {
 
   return (
     <form onSubmit={handleSubmit} className="space-y-4">
-      <div className="flex items-center gap-3 pb-3 border-b border-white/10">
-        <div className="w-11 h-11 rounded-xl bg-zyn-cyan/15 border border-zyn-cyan/35 flex items-center justify-center shrink-0">
-          <Code className="w-6 h-6 text-zyn-cyan" />
+      <div className="flex items-center gap-3 pb-3 border-b border-zyn-line">
+        <div className="w-11 h-11 rounded-xl bg-zyn-cloud border border-zyn-blue/35 flex items-center justify-center shrink-0">
+          <Code className="w-6 h-6 text-zyn-blue" />
         </div>
         <div>
-          <span className="text-[11px] font-bold uppercase tracking-widest text-zyn-cyan">Service Enquiry Form</span>
-          <h3 className="font-display font-bold text-xl text-white">Request a Service Quote</h3>
+          <span className="text-[11px] font-bold uppercase tracking-widest text-zyn-blue">Service Enquiry Form</span>
+          <h3 className="font-display font-bold text-xl text-zyn-ink">Request a Service Quote</h3>
         </div>
       </div>
 
@@ -374,72 +375,72 @@ export function ServiceEnquiryForm({ preselectedService = '', onSuccess }) {
 
       <div className="grid sm:grid-cols-2 gap-3.5">
         <div>
-          <label className="block text-xs font-semibold text-slate-200 mb-1">Full Name *</label>
-          <input required type="text" placeholder="Your full name" value={form.full_name} onChange={(e) => setForm({ ...form, full_name: e.target.value })} className={inputClass} />
+          <label htmlFor="service-full_name" className="block text-xs font-semibold text-zyn-body mb-1">Full Name *</label>
+          <input id="service-full_name" required type="text" placeholder="Your full name" value={form.full_name} onChange={(e) => setForm({ ...form, full_name: e.target.value })} autoComplete="name" className={inputClass} />
         </div>
         <div>
-          <label className="block text-xs font-semibold text-slate-200 mb-1">Company Name *</label>
-          <input required type="text" placeholder="Your business or brand name" value={form.company_name} onChange={(e) => setForm({ ...form, company_name: e.target.value })} className={inputClass} />
-        </div>
-      </div>
-
-      <div className="grid sm:grid-cols-2 gap-3.5">
-        <div>
-          <label className="block text-xs font-semibold text-slate-200 mb-1">Email *</label>
-          <input required type="email" placeholder="name@company.com" value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} className={inputClass} />
-        </div>
-        <div>
-          <label className="block text-xs font-semibold text-slate-200 mb-1">WhatsApp Number *</label>
-          <input required type="tel" placeholder="10-digit WhatsApp number" value={form.whatsapp_number} onChange={(e) => setForm({ ...form, whatsapp_number: e.target.value })} className={inputClass} />
+          <label htmlFor="service-company_name" className="block text-xs font-semibold text-zyn-body mb-1">Company Name *</label>
+          <input id="service-company_name" required type="text" placeholder="Your business or brand name" value={form.company_name} onChange={(e) => setForm({ ...form, company_name: e.target.value })} autoComplete="organization" className={inputClass} />
         </div>
       </div>
 
       <div className="grid sm:grid-cols-2 gap-3.5">
         <div>
-          <label className="block text-xs font-semibold text-slate-200 mb-1">Service Required *</label>
-          <select value={form.service_required} onChange={(e) => setForm({ ...form, service_required: e.target.value })} className={inputClass}>
+          <label htmlFor="service-email" className="block text-xs font-semibold text-zyn-body mb-1">Email *</label>
+          <input id="service-email" required type="email" placeholder="name@company.com" value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} autoComplete="email" className={inputClass} />
+        </div>
+        <div>
+          <label htmlFor="service-whatsapp_number" className="block text-xs font-semibold text-zyn-body mb-1">WhatsApp Number *</label>
+          <input id="service-whatsapp_number" required type="tel" placeholder="10-digit WhatsApp number" value={form.whatsapp_number} onChange={(e) => setForm({ ...form, whatsapp_number: e.target.value })} autoComplete="tel" className={inputClass} />
+        </div>
+      </div>
+
+      <div className="grid sm:grid-cols-2 gap-3.5">
+        <div>
+          <label htmlFor="service-service_required" className="block text-xs font-semibold text-zyn-body mb-1">Service Required *</label>
+          <select id="service-service_required" value={form.service_required} onChange={(e) => setForm({ ...form, service_required: e.target.value })} className={inputClass}>
             {serviceOptions.map((opt) => (
-              <option key={opt} value={opt} className="bg-zyn-navy">{opt}</option>
+              <option key={opt} value={opt} className="bg-white">{opt}</option>
             ))}
           </select>
         </div>
         <div>
-          <label className="block text-xs font-semibold text-slate-200 mb-1">Preferred Contact Method *</label>
-          <select value={form.preferred_contact_method} onChange={(e) => setForm({ ...form, preferred_contact_method: e.target.value })} className={inputClass}>
-            <option value="WhatsApp" className="bg-zyn-navy">WhatsApp</option>
-            <option value="Phone Call" className="bg-zyn-navy">Phone Call</option>
-            <option value="Email" className="bg-zyn-navy">Email</option>
+          <label htmlFor="service-preferred_contact_method" className="block text-xs font-semibold text-zyn-body mb-1">Preferred Contact Method *</label>
+          <select id="service-preferred_contact_method" value={form.preferred_contact_method} onChange={(e) => setForm({ ...form, preferred_contact_method: e.target.value })} className={inputClass}>
+            <option value="WhatsApp" className="bg-white">WhatsApp</option>
+            <option value="Phone Call" className="bg-white">Phone Call</option>
+            <option value="Email" className="bg-white">Email</option>
           </select>
         </div>
       </div>
 
       <div>
-        <label className="block text-xs font-semibold text-slate-200 mb-1">Project Description *</label>
-        <textarea required rows={3} placeholder="Describe your business goals and what you want to build..." value={form.project_description} onChange={(e) => setForm({ ...form, project_description: e.target.value })} className={inputClass} />
+        <label htmlFor="service-project_description" className="block text-xs font-semibold text-zyn-body mb-1">Project Description *</label>
+        <textarea id="service-project_description" required rows={3} placeholder="Describe your business goals and what you want to build..." value={form.project_description} onChange={(e) => setForm({ ...form, project_description: e.target.value })} className={inputClass} />
       </div>
 
       <div>
-        <label className="block text-xs font-semibold text-slate-200 mb-1">Required Features (Optional)</label>
-        <input type="text" placeholder="e.g., Admin panel, Payment gateway, WhatsApp alerts, SEO" value={form.required_features} onChange={(e) => setForm({ ...form, required_features: e.target.value })} className={inputClass} />
+        <label htmlFor="service-required_features" className="block text-xs font-semibold text-zyn-body mb-1">Required Features (Optional)</label>
+        <input id="service-required_features" type="text" placeholder="e.g., Admin panel, Payment gateway, WhatsApp alerts, SEO" value={form.required_features} onChange={(e) => setForm({ ...form, required_features: e.target.value })} className={inputClass} />
       </div>
 
       <div className="grid sm:grid-cols-3 gap-3.5">
         <div>
-          <label className="block text-xs font-semibold text-slate-200 mb-1">Budget (Optional)</label>
-          <input type="text" placeholder="e.g., Flexible / Range" value={form.budget} onChange={(e) => setForm({ ...form, budget: e.target.value })} className={inputClass} />
+          <label htmlFor="service-budget" className="block text-xs font-semibold text-zyn-body mb-1">Budget (Optional)</label>
+          <input id="service-budget" type="text" placeholder="e.g., Flexible / Range" value={form.budget} onChange={(e) => setForm({ ...form, budget: e.target.value })} className={inputClass} />
         </div>
         <div>
-          <label className="block text-xs font-semibold text-slate-200 mb-1">Timeline</label>
-          <select value={form.timeline} onChange={(e) => setForm({ ...form, timeline: e.target.value })} className={inputClass}>
-            <option value="Urgent (1 – 2 Weeks)" className="bg-zyn-navy">Urgent (1 – 2 Weeks)</option>
-            <option value="2 – 4 Weeks" className="bg-zyn-navy">2 – 4 Weeks</option>
-            <option value="1 – 2 Months" className="bg-zyn-navy">1 – 2 Months</option>
-            <option value="Flexible" className="bg-zyn-navy">Flexible</option>
+          <label htmlFor="service-timeline" className="block text-xs font-semibold text-zyn-body mb-1">Timeline</label>
+          <select id="service-timeline" value={form.timeline} onChange={(e) => setForm({ ...form, timeline: e.target.value })} className={inputClass}>
+            <option value="Urgent (1 – 2 Weeks)" className="bg-white">Urgent (1 – 2 Weeks)</option>
+            <option value="2 – 4 Weeks" className="bg-white">2 – 4 Weeks</option>
+            <option value="1 – 2 Months" className="bg-white">1 – 2 Months</option>
+            <option value="Flexible" className="bg-white">Flexible</option>
           </select>
         </div>
         <div>
-          <label className="block text-xs font-semibold text-slate-200 mb-1">Reference Website</label>
-          <input type="text" placeholder="https://example.com" value={form.reference_website} onChange={(e) => setForm({ ...form, reference_website: e.target.value })} className={inputClass} />
+          <label htmlFor="service-reference_website" className="block text-xs font-semibold text-zyn-body mb-1">Reference Website</label>
+          <input id="service-reference_website" type="text" placeholder="https://example.com" value={form.reference_website} onChange={(e) => setForm({ ...form, reference_website: e.target.value })} className={inputClass} />
         </div>
       </div>
 
@@ -447,12 +448,12 @@ export function ServiceEnquiryForm({ preselectedService = '', onSuccess }) {
         <div
           className={`p-3 rounded-xl text-xs space-y-2 border ${
             state.duplicate
-              ? 'bg-amber-500/15 border-amber-400/45 text-amber-100'
-              : 'bg-red-500/15 border-red-500/40 text-red-200'
+              ? 'bg-amber-50 border-amber-300 text-amber-900'
+              : 'bg-red-50 border-red-300 text-red-800'
           }`}
         >
           <div className="flex items-start gap-2">
-            {state.duplicate ? <ShieldAlert className="w-4 h-4 shrink-0 mt-0.5 text-amber-300" /> : <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" />}
+            {state.duplicate ? <ShieldAlert className="w-4 h-4 shrink-0 mt-0.5 text-amber-600" /> : <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" />}
             <span>{state.error}</span>
           </div>
           {state.waLink && (
@@ -464,7 +465,7 @@ export function ServiceEnquiryForm({ preselectedService = '', onSuccess }) {
       )}
 
       {state.success && (
-        <div className="p-3.5 rounded-xl bg-zyn-green/15 border border-zyn-green/40 text-xs text-green-100 space-y-2">
+        <div className="p-3.5 rounded-xl bg-zyn-mint border border-zyn-green/40 text-xs text-zyn-ink space-y-2">
           <div className="flex items-start gap-2"><CheckCircle2 className="w-4 h-4 text-zyn-green shrink-0 mt-0.5" /><span>{state.success}</span></div>
           {state.waLink && (
             <a href={state.waLink} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 font-bold text-zyn-green underline">
@@ -474,7 +475,7 @@ export function ServiceEnquiryForm({ preselectedService = '', onSuccess }) {
         </div>
       )}
 
-      <button type="submit" disabled={state.loading} className="w-full zyn-btn-primary py-3.5 rounded-xl font-bold text-white shadow-glow disabled:opacity-60">
+      <button type="submit" disabled={state.loading} className="w-full zyn-btn-primary py-3.5 rounded-xl font-bold text-white shadow-soft disabled:opacity-60">
         {state.loading ? 'Submitting Quote Request...' : 'Request a Service Quote'}
       </button>
     </form>
@@ -482,6 +483,8 @@ export function ServiceEnquiryForm({ preselectedService = '', onSuccess }) {
 }
 
 export function EnquiryModal({ modalType, preselectedValue, onClose }) {
+  const dialogRef = useModalA11y(Boolean(modalType), onClose);
+
   return (
     <AnimatePresence>
       {modalType && (
@@ -490,20 +493,25 @@ export function EnquiryModal({ modalType, preselectedValue, onClose }) {
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           onClick={onClose}
-          className="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto"
+          className="fixed inset-0 z-50 bg-zyn-ink/60 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto"
         >
           <motion.div
+            ref={dialogRef}
+            role="dialog"
+            aria-modal="true"
+            aria-label={modalType === 'course' ? 'Course enquiry form' : 'Service quote request form'}
+            tabIndex={-1}
             initial={{ opacity: 0, scale: 0.94, y: 20 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.94, y: 20 }}
             onClick={(e) => e.stopPropagation()}
-            className="relative w-full max-w-2xl max-h-[90vh] overflow-y-auto zyn-glass bg-zyn-deep/95 rounded-3xl p-6 sm:p-8 border border-zyn-cyan/35 shadow-glow"
+            className="outline-none relative w-full max-w-2xl max-h-[90vh] overflow-y-auto zyn-card rounded-3xl p-6 sm:p-8 border border-zyn-blue/35 shadow-soft"
           >
             <button
               type="button"
               onClick={onClose}
               aria-label="Close enquiry modal"
-              className="absolute top-5 right-5 p-2 rounded-xl bg-white/5 hover:bg-white/15 text-slate-300 hover:text-white"
+              className="absolute top-5 right-5 p-2 rounded-xl bg-zyn-mist hover:bg-zyn-cloud text-zyn-body hover:text-zyn-ink"
             >
               <X className="w-5 h-5" />
             </button>

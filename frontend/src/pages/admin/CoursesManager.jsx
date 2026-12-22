@@ -62,40 +62,40 @@ export default function CoursesManager() {
     <div className="space-y-8">
       <h1 className="font-display font-bold text-2xl">Course Management</h1>
 
-      <form onSubmit={handleSubmit} className="zyn-glass rounded-2xl p-6 space-y-4">
-        <h2 className="font-semibold text-zyn-cyan">{editingId ? 'Edit Course' : 'Add New Course'}</h2>
+      <form onSubmit={handleSubmit} className="zyn-card rounded-2xl p-6 space-y-4">
+        <h2 className="font-semibold text-zyn-blue">{editingId ? 'Edit Course' : 'Add New Course'}</h2>
         <div className="grid sm:grid-cols-3 gap-3">
-          <input required placeholder="Course Title" value={form.title} onChange={(e) => setForm({ ...form, title: e.target.value })} className="rounded-lg bg-zyn-navy border border-white/15 px-3 py-2 text-sm" />
-          <input required placeholder="Duration (e.g., 3 Months)" value={form.duration} onChange={(e) => setForm({ ...form, duration: e.target.value })} className="rounded-lg bg-zyn-navy border border-white/15 px-3 py-2 text-sm" />
-          <input placeholder="Fees" value={form.fees} onChange={(e) => setForm({ ...form, fees: e.target.value })} className="rounded-lg bg-zyn-navy border border-white/15 px-3 py-2 text-sm" />
+          <input required placeholder="Course Title" value={form.title} onChange={(e) => setForm({ ...form, title: e.target.value })} className="rounded-lg bg-white border border-zyn-line px-3 py-2 text-sm" />
+          <input required placeholder="Duration (e.g., 3 Months)" value={form.duration} onChange={(e) => setForm({ ...form, duration: e.target.value })} className="rounded-lg bg-white border border-zyn-line px-3 py-2 text-sm" />
+          <input placeholder="Fees" value={form.fees} onChange={(e) => setForm({ ...form, fees: e.target.value })} className="rounded-lg bg-white border border-zyn-line px-3 py-2 text-sm" />
         </div>
-        <textarea required rows={2} placeholder="Course Description" value={form.short_description} onChange={(e) => setForm({ ...form, short_description: e.target.value })} className="w-full rounded-lg bg-zyn-navy border border-white/15 px-3 py-2 text-sm" />
+        <textarea required rows={2} placeholder="Course Description" value={form.short_description} onChange={(e) => setForm({ ...form, short_description: e.target.value })} className="w-full rounded-lg bg-white border border-zyn-line px-3 py-2 text-sm" />
         <div className="grid sm:grid-cols-2 gap-3">
-          <textarea rows={4} placeholder="Syllabus Topics (one per line)" value={form.syllabusText} onChange={(e) => setForm({ ...form, syllabusText: e.target.value })} className="rounded-lg bg-zyn-navy border border-white/15 px-3 py-2 text-sm" />
-          <textarea rows={4} placeholder="Learning Outcomes (one per line)" value={form.outcomesText} onChange={(e) => setForm({ ...form, outcomesText: e.target.value })} className="rounded-lg bg-zyn-navy border border-white/15 px-3 py-2 text-sm" />
+          <textarea rows={4} placeholder="Syllabus Topics (one per line)" value={form.syllabusText} onChange={(e) => setForm({ ...form, syllabusText: e.target.value })} className="rounded-lg bg-white border border-zyn-line px-3 py-2 text-sm" />
+          <textarea rows={4} placeholder="Learning Outcomes (one per line)" value={form.outcomesText} onChange={(e) => setForm({ ...form, outcomesText: e.target.value })} className="rounded-lg bg-white border border-zyn-line px-3 py-2 text-sm" />
         </div>
         <div className="flex flex-wrap items-center gap-4">
-          <input type="file" accept="image/*" onChange={(e) => setForm({ ...form, icon: e.target.files[0] })} className="text-xs text-slate-300" />
+          <input type="file" accept="image/*" onChange={(e) => setForm({ ...form, icon: e.target.files[0] })} className="text-xs text-zyn-body" />
           <button type="submit" className="zyn-btn-primary px-5 py-2.5 rounded-xl text-xs font-bold inline-flex items-center gap-1.5">
             <Plus className="w-4 h-4" /> {editingId ? 'Update Course' : 'Add Course'}
           </button>
           {editingId && (
-            <button type="button" onClick={() => { setEditingId(null); setForm(EMPTY); }} className="text-xs text-slate-400">Cancel</button>
+            <button type="button" onClick={() => { setEditingId(null); setForm(EMPTY); }} className="text-xs text-zyn-muted">Cancel</button>
           )}
         </div>
       </form>
 
       <div className="grid md:grid-cols-2 gap-4">
         {courses.map((c) => (
-          <div key={c.id} className="zyn-glass rounded-2xl p-5 flex items-start justify-between gap-4">
+          <div key={c.id} className="zyn-card rounded-2xl p-5 flex items-start justify-between gap-4">
             <div>
-              <h3 className="font-bold text-white">{c.title}</h3>
-              <p className="text-xs text-zyn-cyan mt-0.5">{c.duration} • {c.fees}</p>
-              <p className="text-xs text-slate-300 mt-2 line-clamp-2">{c.short_description}</p>
+              <h3 className="font-bold text-zyn-ink">{c.title}</h3>
+              <p className="text-xs text-zyn-blue mt-0.5">{c.duration} • {c.fees}</p>
+              <p className="text-xs text-zyn-body mt-2 line-clamp-2">{c.short_description}</p>
             </div>
             <div className="flex items-center gap-2 shrink-0">
-              <button type="button" onClick={() => startEdit(c)} className="p-2 rounded-lg bg-zyn-cyan/15 text-zyn-cyan"><Edit3 className="w-4 h-4" /></button>
-              <button type="button" onClick={() => remove(c.id)} className="p-2 rounded-lg bg-red-500/15 text-red-400"><Trash2 className="w-4 h-4" /></button>
+              <button type="button" onClick={() => startEdit(c)} className="p-2 rounded-lg bg-zyn-cloud text-zyn-blue"><Edit3 className="w-4 h-4" /></button>
+              <button type="button" onClick={() => remove(c.id)} className="p-2 rounded-lg bg-red-50 text-red-600"><Trash2 className="w-4 h-4" /></button>
             </div>
           </div>
         ))}

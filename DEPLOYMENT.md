@@ -135,7 +135,7 @@ The build needs ~350 MB; cap Node's heap and lower its priority so other apps ar
 cd /var/www/html/zynovate/Zynovate-website/frontend
 npm ci --no-audit --no-fund
 NODE_OPTIONS=--max-old-space-size=384 nice -n 10 npm run build
-ls dist                         # index.html  assets/  robots.txt  sitemap.xml
+ls dist                         # index.html  assets/  robots.txt  sitemap.xml  site.webmanifest
 ```
 
 Alternative with zero build load on the server: run the same commands on a workstation and copy the result (`rsync -av --delete frontend/dist/ server:/var/www/html/zynovate/Zynovate-website/frontend/dist/`).

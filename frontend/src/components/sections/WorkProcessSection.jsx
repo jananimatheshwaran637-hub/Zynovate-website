@@ -7,7 +7,7 @@ const ICONS = [MessageSquare, PenTool, Code2, ShieldCheck, Rocket];
 
 export default function WorkProcessSection() {
   return (
-    <section id="process" className="py-20 lg:py-24">
+    <section id="process" className="py-14 lg:py-20 bg-white">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -15,13 +15,13 @@ export default function WorkProcessSection() {
           viewport={{ once: true }}
           className="text-center max-w-3xl mx-auto mb-14"
         >
-          <span className="text-xs font-bold uppercase tracking-[0.2em] text-zyn-cyan">
-            Transparent 5-Step Delivery
+          <span className="text-xs font-bold uppercase tracking-[0.2em] text-zyn-blue">
+            5 Simple Steps
           </span>
-          <h2 className="font-display font-bold text-3xl sm:text-4xl text-white mt-2">
+          <h2 className="font-display font-bold text-3xl sm:text-4xl text-zyn-ink mt-2">
             Our <span className="text-zyn-green">Work Process</span>
           </h2>
-          <p className="mt-3 text-slate-300 text-sm sm:text-base">
+          <p className="mt-3 text-zyn-body text-sm sm:text-base">
             From initial idea to production launch, every project follows a disciplined, transparent engineering workflow.
           </p>
         </motion.div>
@@ -36,16 +36,16 @@ export default function WorkProcessSection() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: idx * 0.08 }}
-                className="zyn-glass rounded-2xl p-6 relative flex flex-col items-start hover:border-zyn-cyan/60 hover:-translate-y-1 transition-all"
+                className="zyn-card rounded-2xl p-6 relative flex flex-col items-start hover:border-zyn-blue/60 hover:-translate-y-1 transition-all"
               >
-                <span className="text-xs font-mono font-bold text-zyn-green bg-zyn-green/15 border border-zyn-green/35 px-2.5 py-1 rounded-lg mb-4">
+                <span className="text-xs font-mono font-bold text-zyn-green bg-zyn-mint border border-zyn-green/35 px-2.5 py-1 rounded-lg mb-4">
                   Step {item.step}
                 </span>
-                <div className="w-12 h-12 rounded-xl bg-zyn-royal/30 border border-zyn-cyan/30 flex items-center justify-center mb-4">
-                  <Icon className="w-6 h-6 text-zyn-cyan" />
+                <div className="w-12 h-12 rounded-xl bg-zyn-cloud border border-zyn-blue/30 flex items-center justify-center mb-4">
+                  <Icon className="w-6 h-6 text-zyn-blue" />
                 </div>
-                <h3 className="font-display font-bold text-lg text-white mb-2">{item.title}</h3>
-                <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">{item.desc}</p>
+                <h3 className="font-display font-bold text-lg text-zyn-ink mb-2">{item.title}</h3>
+                <p className="text-xs sm:text-sm text-zyn-body leading-relaxed">{item.desc}</p>
               </motion.div>
             );
           })}

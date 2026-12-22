@@ -55,29 +55,29 @@ export default function SettingsManager() {
   return (
     <div className="space-y-8">
       <h1 className="font-display font-bold text-2xl">Website Content, Contact & Media Manager</h1>
-      {msg && <div className="p-3 rounded-xl bg-zyn-green/15 border border-zyn-green/40 text-xs text-zyn-green">{msg}</div>}
+      {msg && <div className="p-3 rounded-xl bg-zyn-mint border border-zyn-green/40 text-xs text-zyn-green">{msg}</div>}
 
       {/* Upload Training Video */}
-      <div className="zyn-glass rounded-2xl p-6 space-y-3">
-        <h2 className="font-display font-bold text-lg text-zyn-cyan">Replace Training Video</h2>
-        <p className="text-xs text-slate-300">Upload an MP4/WebM training showcase video (max 100MB) to display on the homepage.</p>
+      <div className="zyn-card rounded-2xl p-6 space-y-3">
+        <h2 className="font-display font-bold text-lg text-zyn-blue">Replace Training Video</h2>
+        <p className="text-xs text-zyn-body">Upload an MP4/WebM training showcase video (max 100MB) to display on the homepage.</p>
         <div className="flex flex-wrap items-center gap-3">
-          <input type="file" accept="video/mp4,video/webm,video/quicktime" onChange={(e) => setVideoFile(e.target.files[0])} className="text-xs text-slate-200" />
-          <button type="button" onClick={handleVideoUpload} className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-zyn-cyan text-slate-950 font-bold text-xs">
+          <input type="file" accept="video/mp4,video/webm,video/quicktime" onChange={(e) => setVideoFile(e.target.files[0])} className="text-xs text-zyn-body" />
+          <button type="button" onClick={handleVideoUpload} className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-zyn-blue text-white font-bold text-xs">
             <Upload className="w-4 h-4" /> Upload Video
           </button>
         </div>
       </div>
 
-      <form onSubmit={handleSave} className="zyn-glass rounded-2xl p-6 space-y-4">
+      <form onSubmit={handleSave} className="zyn-card rounded-2xl p-6 space-y-4">
         <div className="grid md:grid-cols-2 gap-4">
           {FIELDS.map(([key, label]) => (
             <div key={key}>
-              <label className="block text-xs font-semibold text-slate-300 mb-1.5">{label}</label>
+              <label className="block text-xs font-semibold text-zyn-body mb-1.5">{label}</label>
               <input
                 value={settings[key] || ''}
                 onChange={(e) => setSettings({ ...settings, [key]: e.target.value })}
-                className="w-full rounded-lg bg-zyn-navy border border-white/15 px-3 py-2 text-sm text-white"
+                className="w-full rounded-lg bg-white border border-zyn-line px-3 py-2 text-sm text-zyn-ink"
               />
             </div>
           ))}

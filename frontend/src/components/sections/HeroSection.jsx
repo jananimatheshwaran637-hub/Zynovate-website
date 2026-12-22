@@ -1,146 +1,165 @@
-import React, { useEffect, useState } from 'react';
+import React from 'react';
 import { motion } from 'framer-motion';
-import { ArrowRight, Code2, MessageCircle, Sparkles, GraduationCap, Briefcase } from 'lucide-react';
+import { GraduationCap, Play, Briefcase, Rocket, Code2, ShieldCheck, Users, ArrowRight } from 'lucide-react';
 import { useSite } from '../../context/SiteContext';
-import { TECH_BRAND_LOGOS } from '../common/TechLogos';
-import { buildWhatsAppUrl } from '../../utils/whatsapp';
+import HeroVisual from './HeroVisual';
+import { resolveHero, splitBrand } from '../../utils/brand';
 
-const TYPING_PHRASES = [
-  'Full Stack Development (Python • Java • MERN)',
-  'Data Analytics & Power BI Dashboards',
-  'AI & Machine Learning Engineering',
-  'Custom Business & E-Commerce Websites',
-  'WhatsApp Business & API Automation',
+// Four short trust points shown under the headline (same as the approved design).
+const FEATURES = [
+  { icon: Code2, title: 'Modern', sub: 'Development', tone: 'blue' },
+  { icon: Rocket, title: 'High', sub: 'Performance', tone: 'green' },
+  { icon: ShieldCheck, title: 'Secure', sub: 'Solutions', tone: 'green' },
+  { icon: Users, title: 'Expert', sub: 'Support', tone: 'blue' },
 ];
 
-export default function HeroSection({ onOpenCourseEnquiry, onOpenServiceEnquiry }) {
-  const { settings } = useSite();
-  const [phraseIdx, setPhraseIdx] = useState(0);
-  const [text, setText] = useState('');
-  const [deleting, setDeleting] = useState(false);
+const HIGHLIGHT_WORDS = { ideas: 'text-zyn-blue', reality: 'text-zyn-green' };
 
-  useEffect(() => {
-    const current = TYPING_PHRASES[phraseIdx];
-    const speed = deleting ? 30 : 58;
-    const timer = setTimeout(() => {
-      if (!deleting && text.length < current.length) {
-        setText(current.slice(0, text.length + 1));
-      } else if (!deleting && text.length === current.length) {
-        setTimeout(() => setDeleting(true), 1400);
-      } else if (deleting && text.length > 0) {
-        setText(current.slice(0, text.length - 1));
-      } else {
-        setDeleting(false);
-        setPhraseIdx((prev) => (prev + 1) % TYPING_PHRASES.length);
-      }
-    }, speed);
-    return () => clearTimeout(timer);
-  }, [text, deleting, phraseIdx]);
+function Highlighted({ text }) {
+  return text.split(/(\s+)/).map((part, i) => {
+    const color = HIGHLIGHT_WORDS[part.toLowerCase()];
+    return color ? (
+      <span key={i} className={`${color} font-bold`}>{part}</span>
+    ) : (
+      <React.Fragment key={i}>{part}</React.Fragment>
+    );
+  });
+}
 
-  const waHref = buildWhatsAppUrl(
-    settings.whatsapp_number || settings.primary_phone || '9344603824',
-    'Hello Zynovate Technologies! I would like to enquire about your training programs and web development services.'
-  );
+export default function HeroSection({ onOpenServiceEnquiry }) {
+  const { settings, promotionalVideos = [] } = useSite();
+  const [brandFirst, brandSecond] = splitBrand(settings.company_name);
+  const hero = resolveHero(settings);
+  const hasVideo = promotionalVideos.length > 0 || Boolean(settings.training_video_url);
 
   return (
-    <section id="home" className="relative pt-28 pb-20 lg:pt-36 lg:pb-28 overflow-hidden zyn-grid-bg">
-      <div className="pointer-events-none absolute -top-24 left-1/4 w-96 h-96 bg-zyn-blue/25 rounded-full blur-[120px]" />
-      <div className="pointer-events-none absolute bottom-0 right-1/5 w-80 h-80 bg-zyn-green/15 rounded-full blur-[110px]" />
+    <section id="home" className="relative pt-28 pb-14 lg:pt-32 lg:pb-16 overflow-hidden bg-gradient-to-b from-white via-zyn-mist to-white">
+      {/* Decorative corner shapes (match the approved design) */}
+      <svg className="pointer-events-none absolute -top-1 -left-1 w-44 sm:w-56 h-auto" viewBox="0 0 220 170" aria-hidden="true">
+        <defs>
+          <linearGradient id="zynCornerGreen" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stopColor="#34B404" />
+            <stop offset="1" stopColor="#34B404" stopOpacity="0.15" />
+          </linearGradient>
+        </defs>
+        <path d="M0 0H210C140 18 60 70 0 160Z" fill="url(#zynCornerGreen)" />
+        <path d="M0 0H130C80 18 30 52 0 104Z" fill="#17800F" opacity="0.35" />
+      </svg>
+      <svg className="pointer-events-none absolute -bottom-1 -right-1 w-52 sm:w-72 h-auto" viewBox="0 0 300 150" aria-hidden="true">
+        <defs>
+          <linearGradient id="zynCornerBlue" x1="1" y1="1" x2="0" y2="0">
+            <stop offset="0" stopColor="#0888D8" />
+            <stop offset="1" stopColor="#0888D8" stopOpacity="0.1" />
+          </linearGradient>
+        </defs>
+        <path d="M300 150H0C90 130 190 90 300 10Z" fill="url(#zynCornerBlue)" />
+        <path d="M300 150H120C190 138 250 108 300 60Z" fill="#34B404" opacity="0.55" />
+      </svg>
+      <div className="pointer-events-none absolute right-6 top-24 w-32 h-24 zyn-grid-bg hidden lg:block" aria-hidden="true" />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        <div className="grid lg:grid-cols-12 gap-12 items-center">
-          <motion.div
-            initial={{ opacity: 0, y: 28 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7 }}
-            className="lg:col-span-7 space-y-6"
-          >
-            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full zyn-glass text-xs font-semibold tracking-widest uppercase text-zyn-cyan">
-              <Sparkles className="w-3.5 h-3.5 text-zyn-green" />
+        <div className="grid lg:grid-cols-12 gap-10 lg:gap-6 items-center">
+          <div className="lg:col-span-6 space-y-6">
+            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-zyn-mint border border-zyn-green/40 text-sm font-semibold text-zyn-ink">
+              <Rocket className="w-4 h-4 text-zyn-blue" aria-hidden="true" />
               <span>{settings.tagline || 'Learn • Build • Deploy'}</span>
             </div>
 
-            <h1 className="font-display font-bold text-3xl sm:text-5xl lg:text-[3.4rem] leading-[1.1] tracking-tight">
-              <span className="zyn-gradient-text">
-                {settings.hero_heading || 'BUILD YOUR FUTURE WITH ZYNOVATE TECHNOLOGIES'}
-              </span>
+            <h1 aria-label={[brandFirst, brandSecond].filter(Boolean).join(' ')} className="leading-none">
+              {/* Wordmark. "Technologies" is already shown in the header logo, so it is kept for screen readers only.
+                  The real company name is always in the heading text (search engines / screen readers / copy-paste). */}
+              {brandFirst.trim().toLowerCase() === 'zynovate' ? (
+                /* Brand artwork: bold italic capitals with a glossy 3D bevel (pre-rendered image, so it looks identical in every browser).
+                   All sizes below are in em so the artwork scales with the heading size set by .zyn-wm. */
+                <span className="zyn-wm relative block" style={{ width: '5.33em', height: '0.84em' }}>
+                  <img
+                    src="/assets/zynovate-wordmark-1054.webp"
+                    srcSet="/assets/zynovate-wordmark-640.webp 640w, /assets/zynovate-wordmark-1054.webp 1054w"
+                    sizes="(min-width: 1024px) 511px, (min-width: 640px) 444px, 302px"
+                    alt=""
+                    aria-hidden="true"
+                    width="1054"
+                    height="195"
+                    fetchpriority="high"
+                    decoding="async"
+                    className="absolute max-w-none select-none"
+                    style={{ left: '-0.075em', top: '-0.0167em', width: '5.5474em', height: '1.0263em' }}
+                  />
+                  <span className="sr-only">{brandFirst}</span>
+                </span>
+              ) : (
+                /* Any other company name (set in the admin panel): same style drawn with CSS text */
+                <span className="zyn-wm zyn-wordmark-wrap block w-fit" data-text={brandFirst}>
+                  <span className="zyn-wordmark">{brandFirst}</span>
+                </span>
+              )}
+              {brandSecond && <span className="sr-only"> {brandSecond}</span>}
             </h1>
 
-            <p className="text-base sm:text-lg text-slate-200 max-w-2xl leading-relaxed">
-              {settings.hero_subtitle || 'Learn Practical Skills. Build Real-World Projects. Develop Your Future.'}
+            <p className="font-display text-2xl sm:text-3xl font-semibold text-zyn-ink">
+              <Highlighted text={hero.heading} />
             </p>
 
-            <div className="flex items-center gap-2.5 text-sm sm:text-base font-mono text-zyn-green bg-zyn-deep/80 border border-zyn-cyan/20 rounded-xl px-4 py-3 max-w-xl">
-              <Code2 className="w-4 h-4 text-zyn-cyan shrink-0" />
-              <span className="truncate">{text}</span>
-              <span className="w-0.5 h-5 bg-zyn-green animate-pulse shrink-0" />
-            </div>
+            <p className="text-base sm:text-lg text-zyn-body max-w-xl leading-relaxed">{hero.subtitle}</p>
 
-            <div className="flex flex-wrap items-center gap-3.5 pt-2">
-              <button
-                type="button"
-                onClick={() => onOpenCourseEnquiry?.('')}
-                className="zyn-btn-primary inline-flex items-center gap-2 px-6 py-3.5 rounded-xl font-semibold text-white shadow-glow"
-              >
-                <GraduationCap className="w-4 h-4" />
-                Enquire About Courses
-                <ArrowRight className="w-4 h-4" />
-              </button>
-              <button
-                type="button"
-                onClick={() => onOpenServiceEnquiry?.('')}
-                className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl font-semibold text-white zyn-glass hover:border-zyn-cyan/60 transition"
-              >
-                <Briefcase className="w-4 h-4 text-zyn-cyan" />
-                Request a Service Quote
-              </button>
+            <div className="flex flex-wrap items-center gap-3.5 pt-1">
               <a
-                href={waHref}
-                target="_blank"
-                rel="noreferrer"
-                className="inline-flex items-center gap-2 px-5 py-3.5 rounded-xl font-semibold text-zyn-green border border-zyn-green/40 bg-zyn-green/10 hover:bg-zyn-green/20 transition"
+                href="#courses"
+                className="zyn-btn-green inline-flex items-center gap-2.5 px-7 py-3.5 rounded-full font-bold shadow-soft"
               >
-                <MessageCircle className="w-4 h-4" />
-                WhatsApp
+                <GraduationCap className="w-5 h-5" aria-hidden="true" />
+                Explore Courses
+                <ArrowRight className="w-4 h-4" aria-hidden="true" />
               </a>
+              {hasVideo ? (
+                <a
+                  href="#promo-videos"
+                  className="zyn-btn-outline inline-flex items-center gap-2.5 px-7 py-3.5 rounded-full font-bold"
+                >
+                  <Play className="w-4 h-4 fill-current" aria-hidden="true" />
+                  Watch Demo
+                </a>
+              ) : (
+                <button
+                  type="button"
+                  onClick={() => onOpenServiceEnquiry?.('')}
+                  className="zyn-btn-outline inline-flex items-center gap-2.5 px-7 py-3.5 rounded-full font-bold"
+                >
+                  <Briefcase className="w-4 h-4" aria-hidden="true" />
+                  Request a Quote
+                </button>
+              )}
             </div>
-          </motion.div>
+          </div>
 
           <motion.div
-            initial={{ opacity: 0, scale: 0.92 }}
+            initial={{ opacity: 0, scale: 0.94 }}
             animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.8, delay: 0.15 }}
-            className="lg:col-span-5 relative flex items-center justify-center"
+            transition={{ duration: 0.7, delay: 0.1 }}
+            className="lg:col-span-6"
           >
-            <div className="relative w-72 h-72 sm:w-96 sm:h-96 flex items-center justify-center">
-              <div className="absolute inset-0 rounded-full border border-dashed border-zyn-cyan/30 animate-[spin_28s_linear_infinite]" />
-              <div className="absolute inset-6 rounded-full border border-zyn-green/25 animate-[spin_20s_linear_infinite_reverse]" />
-
-              <div className="relative z-10 w-44 h-44 sm:w-52 sm:h-52 rounded-[2rem] p-3 zyn-glass shadow-glow flex items-center justify-center animate-float">
-                <img
-                  src="/assets/zynovate-logo.png"
-                  alt="Zynovate Technologies Official Logo"
-                  className="w-full h-full object-contain rounded-2xl"
-                />
-              </div>
-
-              {TECH_BRAND_LOGOS.slice(0, 4).map((tech, idx) => {
-                const positions = ['top-2 left-4', 'top-6 right-2', 'bottom-6 left-2', 'bottom-2 right-6'];
-                return (
-                  <motion.div
-                    key={tech.name}
-                    animate={{ y: [0, -8, 0] }}
-                    transition={{ duration: 3.5 + idx * 0.5, repeat: Infinity, ease: 'easeInOut' }}
-                    className={`absolute ${positions[idx]} zyn-glass p-2.5 rounded-2xl shadow-lg flex items-center gap-2`}
-                  >
-                    <div className="w-7 h-7 flex items-center justify-center scale-75">{tech.svg}</div>
-                    <span className="text-xs font-semibold text-white pr-1 hidden sm:inline">{tech.name}</span>
-                  </motion.div>
-                );
-              })}
-            </div>
+            <HeroVisual />
           </motion.div>
         </div>
+
+        {/* Trust points */}
+        <ul className="mt-12 lg:mt-14 grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 max-w-5xl mx-auto">
+          {FEATURES.map(({ icon: Icon, title, sub, tone }) => (
+            <li
+              key={title}
+              className="zyn-card rounded-2xl px-4 sm:px-6 py-4 flex items-center gap-3 sm:gap-4"
+            >
+              <Icon
+                className={`w-9 h-9 sm:w-10 sm:h-10 shrink-0 ${tone === 'green' ? 'text-zyn-green' : 'text-zyn-sky'}`}
+                aria-hidden="true"
+              />
+              <span className="font-display font-bold text-zyn-ink leading-tight text-sm sm:text-base">
+                {title}
+                <span className="block font-medium text-zyn-body">{sub}</span>
+              </span>
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   );

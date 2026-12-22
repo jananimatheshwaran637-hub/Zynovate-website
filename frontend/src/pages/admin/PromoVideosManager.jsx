@@ -97,23 +97,23 @@ export default function PromoVideosManager() {
     <div className="space-y-8">
       <div>
         <h1 className="font-display font-bold text-2xl">AI Promotional Video Showcase Manager</h1>
-        <p className="text-xs text-slate-300 mt-1">
+        <p className="text-xs text-zyn-body mt-1">
           Embed YouTube promotional videos or upload MP4/WebM files. Published videos appear automatically in the homepage showcase gallery.
         </p>
       </div>
 
-      {msg && <div className="p-3 rounded-xl bg-zyn-green/15 border border-zyn-green/40 text-xs text-zyn-green">{msg}</div>}
-      {err && <div className="p-3 rounded-xl bg-red-500/15 border border-red-500/40 text-xs text-red-200">{err}</div>}
+      {msg && <div className="p-3 rounded-xl bg-zyn-mint border border-zyn-green/40 text-xs text-zyn-green">{msg}</div>}
+      {err && <div className="p-3 rounded-xl bg-red-50 border border-red-300 text-xs text-red-800">{err}</div>}
 
-      <form onSubmit={handleSubmit} className="zyn-glass rounded-2xl p-6 space-y-4">
+      <form onSubmit={handleSubmit} className="zyn-card rounded-2xl p-6 space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <h2 className="font-semibold text-zyn-cyan">{editingId ? 'Edit Promotional Video' : 'Add New Promotional Video'}</h2>
+          <h2 className="font-semibold text-zyn-blue">{editingId ? 'Edit Promotional Video' : 'Add New Promotional Video'}</h2>
           <div className="flex gap-2">
             <button
               type="button"
               onClick={() => setForm({ ...form, video_type: 'youtube' })}
               className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold ${
-                form.video_type === 'youtube' ? 'bg-zyn-cyan text-slate-950' : 'bg-white/5 text-slate-300'
+                form.video_type === 'youtube' ? 'bg-zyn-blue text-white' : 'bg-zyn-mist text-zyn-body'
               }`}
             >
               <Youtube className="w-3.5 h-3.5" /> YouTube Embed
@@ -122,7 +122,7 @@ export default function PromoVideosManager() {
               type="button"
               onClick={() => setForm({ ...form, video_type: 'upload' })}
               className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold ${
-                form.video_type === 'upload' ? 'bg-zyn-green text-slate-950' : 'bg-white/5 text-slate-300'
+                form.video_type === 'upload' ? 'bg-zyn-green text-white' : 'bg-zyn-mist text-zyn-body'
               }`}
             >
               <Upload className="w-3.5 h-3.5" /> Upload Video File
@@ -131,12 +131,12 @@ export default function PromoVideosManager() {
         </div>
 
         <div className="grid sm:grid-cols-3 gap-3">
-          <input required placeholder="Video Title *" value={form.title} onChange={(e) => setForm({ ...form, title: e.target.value })} className="rounded-lg bg-zyn-navy border border-white/15 px-3 py-2 text-sm text-white" />
-          <input placeholder="Category (e.g., AI Promo, Course Spotlight)" value={form.category} onChange={(e) => setForm({ ...form, category: e.target.value })} className="rounded-lg bg-zyn-navy border border-white/15 px-3 py-2 text-sm text-white" />
-          <input placeholder="Duration (e.g., 01:15)" value={form.duration_label} onChange={(e) => setForm({ ...form, duration_label: e.target.value })} className="rounded-lg bg-zyn-navy border border-white/15 px-3 py-2 text-sm text-white" />
+          <input required placeholder="Video Title *" value={form.title} onChange={(e) => setForm({ ...form, title: e.target.value })} className="rounded-lg bg-white border border-zyn-line px-3 py-2 text-sm text-zyn-ink" />
+          <input placeholder="Category (e.g., AI Promo, Course Spotlight)" value={form.category} onChange={(e) => setForm({ ...form, category: e.target.value })} className="rounded-lg bg-white border border-zyn-line px-3 py-2 text-sm text-zyn-ink" />
+          <input placeholder="Duration (e.g., 01:15)" value={form.duration_label} onChange={(e) => setForm({ ...form, duration_label: e.target.value })} className="rounded-lg bg-white border border-zyn-line px-3 py-2 text-sm text-zyn-ink" />
         </div>
 
-        <textarea rows={2} placeholder="Short description of this promotional video..." value={form.description} onChange={(e) => setForm({ ...form, description: e.target.value })} className="w-full rounded-lg bg-zyn-navy border border-white/15 px-3 py-2 text-sm text-white" />
+        <textarea rows={2} placeholder="Short description of this promotional video..." value={form.description} onChange={(e) => setForm({ ...form, description: e.target.value })} className="w-full rounded-lg bg-white border border-zyn-line px-3 py-2 text-sm text-zyn-ink" />
 
         {form.video_type === 'youtube' ? (
           <input
@@ -144,21 +144,21 @@ export default function PromoVideosManager() {
             placeholder="YouTube URL (e.g., https://www.youtube.com/watch?v=... or https://youtu.be/...)"
             value={form.video_url}
             onChange={(e) => setForm({ ...form, video_url: e.target.value })}
-            className="w-full rounded-lg bg-zyn-navy border border-white/15 px-3 py-2 text-sm text-white"
+            className="w-full rounded-lg bg-white border border-zyn-line px-3 py-2 text-sm text-zyn-ink"
           />
         ) : (
           <div className="space-y-1">
-            <label className="block text-xs text-slate-300">Upload Video File (MP4 / WebM / MOV, max 100MB)</label>
-            <input type="file" accept="video/mp4,video/webm,video/quicktime" onChange={(e) => setForm({ ...form, videoFile: e.target.files[0] })} className="text-xs text-slate-300" />
+            <label className="block text-xs text-zyn-body">Upload Video File (MP4 / WebM / MOV, max 100MB)</label>
+            <input type="file" accept="video/mp4,video/webm,video/quicktime" onChange={(e) => setForm({ ...form, videoFile: e.target.files[0] })} className="text-xs text-zyn-body" />
           </div>
         )}
 
         <div className="grid sm:grid-cols-2 gap-3 items-center">
           <div>
-            <label className="block text-xs text-slate-300 mb-1">Optional Custom Thumbnail Image</label>
-            <input type="file" accept="image/*" onChange={(e) => setForm({ ...form, thumbnailFile: e.target.files[0] })} className="text-xs text-slate-300" />
+            <label className="block text-xs text-zyn-body mb-1">Optional Custom Thumbnail Image</label>
+            <input type="file" accept="image/*" onChange={(e) => setForm({ ...form, thumbnailFile: e.target.files[0] })} className="text-xs text-zyn-body" />
           </div>
-          <div className="flex flex-wrap items-center gap-4 text-xs text-slate-200">
+          <div className="flex flex-wrap items-center gap-4 text-xs text-zyn-body">
             <label className="inline-flex items-center gap-2 cursor-pointer">
               <input type="checkbox" checked={form.is_featured} onChange={(e) => setForm({ ...form, is_featured: e.target.checked })} />
               Feature as Primary Video
@@ -175,35 +175,35 @@ export default function PromoVideosManager() {
             <Plus className="w-4 h-4" /> {saving ? 'Saving...' : editingId ? 'Update Video' : 'Add Promotional Video'}
           </button>
           {editingId && (
-            <button type="button" onClick={() => { setEditingId(null); setForm(EMPTY); }} className="text-xs text-slate-400">Cancel</button>
+            <button type="button" onClick={() => { setEditingId(null); setForm(EMPTY); }} className="text-xs text-zyn-muted">Cancel</button>
           )}
         </div>
       </form>
 
       <div className="grid md:grid-cols-2 gap-4">
         {videos.length === 0 ? (
-          <div className="md:col-span-2 zyn-glass rounded-2xl p-8 text-center text-sm text-slate-400">
-            <Film className="w-8 h-8 text-zyn-cyan mx-auto mb-2" />
+          <div className="md:col-span-2 zyn-card rounded-2xl p-8 text-center text-sm text-zyn-muted">
+            <Film className="w-8 h-8 text-zyn-blue mx-auto mb-2" />
             No promotional videos added yet. Use the form above to embed a YouTube promo or upload a video file.
           </div>
         ) : (
           videos.map((v) => (
-            <div key={v.id} className="zyn-glass rounded-2xl p-5 flex items-start justify-between gap-4">
+            <div key={v.id} className="zyn-card rounded-2xl p-5 flex items-start justify-between gap-4">
               <div className="space-y-1">
                 <div className="flex items-center gap-2">
-                  <span className="text-[10px] font-bold uppercase px-2 py-0.5 rounded bg-zyn-cyan/15 text-zyn-cyan">{v.category}</span>
+                  <span className="text-[10px] font-bold uppercase px-2 py-0.5 rounded bg-zyn-cloud text-zyn-blue">{v.category}</span>
                   {Boolean(v.is_featured) && (
-                    <span className="inline-flex items-center gap-1 text-[10px] font-bold px-2 py-0.5 rounded bg-zyn-green/20 text-zyn-green">
+                    <span className="inline-flex items-center gap-1 text-[10px] font-bold px-2 py-0.5 rounded bg-zyn-mint text-zyn-green">
                       <Star className="w-3 h-3" /> Featured
                     </span>
                   )}
                 </div>
-                <h3 className="font-bold text-white text-sm">{v.title}</h3>
-                <p className="text-xs text-slate-400 line-clamp-2">{v.description || v.video_url}</p>
+                <h3 className="font-bold text-zyn-ink text-sm">{v.title}</h3>
+                <p className="text-xs text-zyn-muted line-clamp-2">{v.description || v.video_url}</p>
               </div>
               <div className="flex items-center gap-2 shrink-0">
-                <button type="button" onClick={() => startEdit(v)} className="p-2 rounded-lg bg-zyn-cyan/15 text-zyn-cyan"><Edit3 className="w-4 h-4" /></button>
-                <button type="button" onClick={() => remove(v.id)} className="p-2 rounded-lg bg-red-500/15 text-red-400"><Trash2 className="w-4 h-4" /></button>
+                <button type="button" onClick={() => startEdit(v)} className="p-2 rounded-lg bg-zyn-cloud text-zyn-blue"><Edit3 className="w-4 h-4" /></button>
+                <button type="button" onClick={() => remove(v.id)} className="p-2 rounded-lg bg-red-50 text-red-600"><Trash2 className="w-4 h-4" /></button>
               </div>
             </div>
           ))
